@@ -1,12 +1,13 @@
 import {createMocks} from 'node-mocks-http'
-import handler from './products'
+import handler from '../../../pages/api/users'
 import {describe, test} from "@jest/globals";
 import expect from "expect";
 import {NextApiRequest, NextApiResponse} from "next";
-import {Product} from "@/repositories/product";
+import {User} from "@/repositories/user";
+import {beforeEach} from "node:test";
 
-describe('api/products', () => {
-  test('returns a list of products', async () => {
+describe('api/users', () => {
+  test('returns a list of users', async () => {
     const {req, res} = createMocks<NextApiRequest, NextApiResponse>({
       method: 'GET'
     })
@@ -16,9 +17,9 @@ describe('api/products', () => {
     expect(res.statusCode).toBe(200)
     expect(res._getHeaders()["content-type"]).toEqual("application/json")
     const data = res._getJSONData()
-    expect(data.length).toBe(15)
-    const names = data.map((p: Product) => p.name)
-    expect(names).toContain("Chili Potatoes")
-    expect(names).toContain("Fruity Jelly")
+    expect(data.length).toBe(10)
+    const names = data.map((u: User) => u.name)
+    expect(names).toContain("Hogeta Hogeo")
+    expect(names).toContain("Piyota Piyogishi")
   })
 })

@@ -11,9 +11,10 @@ async function getUserDetails(userId: string) {
 }
 
 export default async function UserDetailModal(
-  {params}: { params: { userId: string } }
+  props: { params: Promise<{userId: string}> }
 ) {
-  const userDetail = await getUserDetails(params.userId);
+  const { userId } = await props.params;
+  const userDetail = await getUserDetails(userId);
 
   console.log("rendering Modal")
 

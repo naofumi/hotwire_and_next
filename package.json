@@ -19,7 +19,7 @@
     "@types/mdx": "^2",
     "cookies-next": "^4.2.1",
     "ejs": "^3",
-    "next": "14",
+    "next": "15",
     "next-cookies": "^2.0.3",
     "react": "^18",
     "react-dom": "^18",

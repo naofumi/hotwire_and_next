@@ -1,5 +1,5 @@
 import {createMocks} from 'node-mocks-http'
-import handler from './search'
+import handler from '../../../pages/api/users/search'
 import {describe, test} from "@jest/globals";
 import expect from "expect";
 import {NextApiRequest, NextApiResponse} from "next";
