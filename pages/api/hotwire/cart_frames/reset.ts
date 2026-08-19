@@ -8,7 +8,7 @@ export default async function handler(
 ) {
   if (req.method !== "POST") { throw new Error("Bad request"); }
 
-  deleteCookie("cart", {res, req})
+  await deleteCookie("cart", {res, req})
 
   res.redirect(303, process.env.URL + "/api/hotwire/cart_frames")
 }

@@ -9,8 +9,8 @@ export const revalidate = 0
 
 async function getUsers(): Promise<User[]> {
   console.log("Fetch start for Users")
-  const res = await fetch(process.env.URL + "/api/users")
-  const users = await res.json()
+  const resp = await fetch(process.env.URL + "/api/users")
+  const users = await resp.json()
   return users
 }
 
