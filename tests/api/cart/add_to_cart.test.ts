@@ -1,5 +1,5 @@
 import {createMocks} from 'node-mocks-http'
-import handler from './add_to_cart'
+import handler from '../../../pages/api/cart/add_to_cart'
 import {describe, test} from "@jest/globals";
 import expect from "expect";
 import {NextApiRequest, NextApiResponse} from "next";
@@ -18,7 +18,7 @@ describe('api/add_to_cart', () => {
     const data = res._getJSONData()
     expect(data).toEqual({"1": 1})
     const encodedCartValue = encodeURIComponent(JSON.stringify({"1": 1}))
-    expect(res._getHeaders()["set-cookie"]).toEqual([`cart=${encodedCartValue}; Path=/`])
+    expect(res._getHeaders()["set-cookie"]).toEqual([`cart=${encodedCartValue}; Path=/; HttpOnly`])
   })
 
   test('fails if GET requst', async () => {
@@ -41,7 +41,6 @@ describe('api/add_to_cart', () => {
     const data = res._getJSONData()
     expect(data).toEqual({"undefined": 1})
     const encodedCartValue = encodeURIComponent(JSON.stringify({"undefined": 1}))
-    expect(res._getHeaders()["set-cookie"]).toEqual([`cart=${encodedCartValue}; Path=/`])
+    expect(res._getHeaders()["set-cookie"]).toEqual([`cart=${encodedCartValue}; Path=/; HttpOnly`])
   })
-
 })

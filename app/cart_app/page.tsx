@@ -11,7 +11,7 @@ export const revalidate = 0
 async function clearCart() {
   "use server"
 
-  deleteCookie("cart", {cookies})
+  await deleteCookie("cart", {cookies})
 
   revalidatePath("/cart_app")
 }

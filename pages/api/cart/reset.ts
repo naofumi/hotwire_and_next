@@ -13,7 +13,7 @@ export default async function handler(
 ) {
   if (req.method !== "POST") { throw new Error("Bad request"); }
 
-  deleteCookie("cart", {res, req})
+  await deleteCookie("cart", {res, req})
 
   res.status(200).json({})
 }

@@ -3,7 +3,7 @@ import {getCookie} from "cookies-next"
 import {cookies} from "next/headers"
 
 export async function getCart(): Promise<Cart> {
-  const cartString = getCookie("cart", {cookies})
+  const cartString = await getCookie("cart", {cookies})
   const cart = cartString ? JSON.parse(cartString) : {}
 
   return cart

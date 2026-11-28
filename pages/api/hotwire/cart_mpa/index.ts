@@ -11,7 +11,7 @@ export default async function handler(
   res: NextApiResponse<string>,
 ) {
   const products = await allProducts()
-  const cartString = getCookie("cart", {req, res})
+  const cartString = await getCookie("cart", {req, res})
   const cart: Cart = cartString ? JSON.parse(cartString) : {}
 
   const resultText = render("cart_mpa/index.ejs",

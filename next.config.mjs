@@ -3,7 +3,6 @@ import rehypeHighlight from 'rehype-highlight';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // reactStrictMode: true,
-  swcMinify: true,
   experimental: {
     // https://zenn.dev/akfm/articles/nextjs-cache-default-update
     staleTimes: {

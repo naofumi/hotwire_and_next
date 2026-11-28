@@ -9,7 +9,7 @@ export default async function handler(
   const greeting = JSON.parse(req.body).greeting;
 
   if (greeting) {
-    setCookie("greeting", greeting, { req, res });
+    await setCookie("greeting", greeting, { req, res });
   }
 
   res.status(200).json({greeting})

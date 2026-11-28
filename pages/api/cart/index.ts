@@ -9,7 +9,7 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<Cart>,
 ) {
-  const cartString = getCookie("cart", {req, res})
+  const cartString = await getCookie("cart", {req, res})
   const cart: Cart = cartString ? JSON.parse(cartString) : {}
 
   res.status(200).json(cart)

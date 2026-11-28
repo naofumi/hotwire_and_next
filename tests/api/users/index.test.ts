@@ -1,5 +1,5 @@
 import {createMocks} from 'node-mocks-http'
-import handler from './index'
+import handler from '../../../pages/api/users'
 import {describe, test} from "@jest/globals";
 import expect from "expect";
 import {NextApiRequest, NextApiResponse} from "next";
@@ -16,7 +16,7 @@ describe('api/users', () => {
 
     expect(res.statusCode).toBe(200)
     expect(res._getHeaders()["content-type"]).toEqual("application/json")
-    const data = res._getJSONData()
+    const data = res._getJSONData() as User[]
     expect(data.length).toBe(10)
     const names = data.map((u: User) => u.name)
     expect(names).toContain("Hogeta Hogeo")

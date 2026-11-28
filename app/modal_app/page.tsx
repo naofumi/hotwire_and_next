@@ -9,8 +9,8 @@ export const revalidate = 0
 
 async function getUsers(): Promise<User[]> {
   console.log("Fetch start for Users")
-  const res = await fetch(process.env.URL + "/api/users")
-  const users = await res.json()
+  const resp = await fetch(process.env.URL + "/api/users")
+  const users = await resp.json()
   return users
 }
 
@@ -39,8 +39,8 @@ async function getUsers(): Promise<User[]> {
 *
 * Although insufficient, one thing you can do to add feedback is to use CSS `:active`.
 * */
-export default async function ModalAppPage({searchParams}: { searchParams: { userId: string | undefined } }) {
-  const userId = searchParams.userId
+export default async function ModalAppPage(props: { searchParams: Promise<{ userId?: string }> }) {
+  const {userId} = await props.searchParams
   const users = await getUsers()
 
   return (

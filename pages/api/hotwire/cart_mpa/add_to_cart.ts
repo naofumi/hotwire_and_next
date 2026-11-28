@@ -10,11 +10,11 @@ export default async function handler(
   if (req.method !== "POST") { throw new Error("Bad request"); }
 
   const productId: string = req.body.product_id
-  const cartString = getCookie("cart", {req, res})
+  const cartString = await getCookie("cart", {req, res})
   const cart: Cart = cartString ? JSON.parse(cartString) : {}
 
   cart[productId] = 1
-  setCookie("cart", JSON.stringify(cart), {res, req, httpOnly: true})
+  await setCookie("cart", JSON.stringify(cart), {res, req, httpOnly: true})
 
   res.redirect(303, process.env.URL + "/api/hotwire/cart_mpa")
 }
