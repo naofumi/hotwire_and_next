@@ -16,7 +16,7 @@ describe('api/users/search', () => {
 
     expect(res.statusCode).toBe(200)
     expect(res._getHeaders()["content-type"]).toEqual("application/json")
-    const data = res._getJSONData()
+    const data = res._getJSONData() as User[]
     expect(data.length).toBe(4)
     const names =  data.map((u: User) => u.name)
     expect(names).toContain("Fugata Fugao")
@@ -32,7 +32,7 @@ describe('api/users/search', () => {
     await handler(req, res)
 
     expect(res.statusCode).toBe(200)
-    const data = res._getJSONData()
+    const data = res._getJSONData() as User[]
     expect(data.length).toBe(10)
   })
 
@@ -44,7 +44,7 @@ describe('api/users/search', () => {
     await handler(req, res)
 
     expect(res.statusCode).toBe(200)
-    const data = res._getJSONData()
+    const data = res._getJSONData() as User[]
     expect(data.length).toBe(10)
   })
 })

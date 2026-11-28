@@ -9,8 +9,17 @@ export default function DelaySetter() {
   const [currentDelay, setCurrentDelay] = React.useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const currentDelay = getCookie("delay") || defaultDelay.toString()
-    setCurrentDelay(currentDelay)
+    let active = true
+    const loadDelay = async () => {
+      const cookieDelay = await getCookie("delay")
+      if (active) {
+        setCurrentDelay(typeof cookieDelay === "string" ? cookieDelay : defaultDelay.toString())
+      }
+    }
+    void loadDelay()
+    return () => {
+      active = false
+    }
   }, [])
 
   function setDelayCookieAndReload(event: React.FormEvent<HTMLSelectElement>) {

@@ -15,7 +15,7 @@ describe('api/products', () => {
 
     expect(res.statusCode).toBe(200)
     expect(res._getHeaders()["content-type"]).toEqual("application/json")
-    const data = res._getJSONData()
+    const data = res._getJSONData() as Product[]
     expect(data.length).toBe(15)
     const names = data.map((p: Product) => p.name)
     expect(names).toContain("Chili Potatoes")
