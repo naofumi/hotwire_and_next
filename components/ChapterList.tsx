@@ -132,12 +132,12 @@ export function ChapterListFromHeaders({
 
   if (collapsible) {
     return (
-      <details className="my-8 border border-gray-200 rounded group open:pb-4">
+      <details className="my-8 border border-gray-200 rounded bg-white group open:pb-4">
         <summary
           className="cursor-pointer list-none font-bold text-lg p-4 flex items-center justify-between select-none [&::-webkit-details-marker]:hidden">
           <span>目次</span>
           <span
-            className="text-gray-500 text-sm font-normal transition-transform duration-150 group-open:rotate-180"
+            className="toc-chevron text-gray-500 text-sm font-normal"
             aria-hidden="true"
           >
             ▾
@@ -151,7 +151,7 @@ export function ChapterListFromHeaders({
   }
 
   return (
-    <div className="my-8 border border-gray-200 rounded p-4 pb-8 lg:max-h-[calc(100vh-102px)] overflow-y-scroll">
+    <div className="my-8 border border-gray-200 rounded bg-white p-4 pb-8 lg:max-h-[calc(100vh-102px)] overflow-y-scroll">
       {body}
     </div>
   )
