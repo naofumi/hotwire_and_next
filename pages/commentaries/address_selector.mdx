@@ -17,9 +17,9 @@ import CommentaryLayout from "../../components/CommentaryLayout";
 
 [Turbo Frames版](/api/hotwire/address_selector)では、住所セレクト一式を`turbo-frame#address-selector`で囲み、都道府県や市区町村の変更時にその枠だけを再描画します。外側の見出しや説明文はそのまま残ります。
 
-## ネストできないformとJavaScript送信 ===nested-forms===
+## ネストできないフォームとJavaScript送信 ===nested-forms===
 
-Hotwireはできるだけ`a`タグや`form`タグでリクエストを送ります。ところがインタラクティブなフォームでは、それが障害になることがあります。HTMLでは`form`をネストできないため、**大きな入力フォームの一部だけを更新するリクエスト**を、内側の別`form`では送れないのです。
+Hotwireはできるだけ`a`タグや`form`タグでリクエストを送ります。ところがインタラクティブなフォームでは、それが障害になることがあります。HTMLではformをネストできないため、**大きな入力フォームの一部だけを更新するリクエスト**を、内側の別formでは送れないのです。
 
 そこで本デモでは、セレクト変更時にJavaScriptからTurboのリクエストを送っています。`formlike` Stimulusコントローラが選択値を集め、[`Turbo.visit`](https://turbo.hotwired.dev/reference/drive#turbo.visit)で枠付きナビゲーションを行います。
 
