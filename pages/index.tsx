@@ -26,7 +26,11 @@ export default function IndexPage() {
   return (
     <Layout hideTechLabel={true} hideTopButton={true} hideTitle={true} showDelaySetter={true}>
       <Head>
-        <title>Hotwire for Frontend devs</title>
+        <title>Hotwire for Frontend Developers</title>
+        <meta
+          name="description"
+          content="React/Next.jsに詳しいフロントエンドエンジニア向けに、動くデモでHotwireとNext.jsを比較する入門サイトです。"
+        />
       </Head>
       <div className="bg-white">
         <div className="px-6 py-24 sm:px-6 sm:py-32 lg:px-8">
@@ -142,7 +146,7 @@ export default function IndexPage() {
                   表の中にあるボタンをクリックして、詳細をパネルに表示するUIです。メールアプリなどでよく見かけるタイプのUIです。
                 </p>
                 <p className="mt-2 leading-6 text-gray-600">
-                  タブメニューとよく似ていますが、画面上で離れている要素が互いにが連携する点が異なります。
+                  タブメニューとよく似ていますが、画面上で離れている要素が互いに連携する点が異なります。
                 </p>
                 <div className={`text-center my-12 text-xl tracking-wider`}>
                   <StyledLink href="/commentaries/details_panel">
@@ -206,9 +210,9 @@ export default function IndexPage() {
                   Framesはサーバにリクエストを送り、画面を部分的に書き換えるだけでも多くのウェブUIが実装できます。<br/>カスタムのJavaScriptを少し追加すると、さらに可能性が増える例です。
                 </p>
                 <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <span className="text-gray-400 hover:text-gray-300 underline">
-                    解説は準備中...
-                  </span>
+                  <StyledLink href="/commentaries/popups">
+                    解説はこちら...
+                  </StyledLink>
                 </div>
                 <div className="mt-10 flex items-center justify-center gap-x-6">
                   <a href="/api/hotwire/popup_stimulus"
@@ -249,8 +253,8 @@ export default function IndexPage() {
                   Streamsはもちろん、Turbo Framesでも作成できます。HTMLの制約で<code>form</code>タグのネストができないため、JavaScriptでプルダウンメニューのステートを取り込みます。
                 </p>
                 <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <span className="text-gray-400 hover:text-gray-300 underline">
-                    解説は準備中...
+                  <span className="text-gray-600 text-base">
+                    解説は準備中（デモは利用可）
                   </span>
                 </div>
                 <div className="mt-10 flex items-center justify-center gap-x-6">
@@ -282,7 +286,7 @@ export default function IndexPage() {
                 </div>
               </article>
               <article className="flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="turbo-streams">
+                <H2WithHash id="security">
                   セキュリティ
                 </H2WithHash>
                 <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">

@@ -6,13 +6,19 @@ import Footer from "@/components/Footer";
 import Banner from "@/components/Banner";
 import DelaySetter from "@/components/DelaySetter";
 
+const DEFAULT_TITLE = "Hotwire for Frontend Developers"
+const DEFAULT_DESCRIPTION =
+  "React/Next.jsに詳しいフロントエンドエンジニア向けに、動くデモでHotwireとNext.jsを比較する入門サイトです。"
+
 export default function Layout({
                                  children,
                                  hideTechLabel,
                                  hideTopButton,
                                  hideTitle,
                                  showDelaySetter,
-                                 hideLoadingIndicator
+                                 hideLoadingIndicator,
+                                 pageTitle,
+                                 pageDescription,
                                }: {
   children: React.ReactNode,
   hideTechLabel?: boolean,
@@ -20,11 +26,23 @@ export default function Layout({
   hideTitle?: boolean,
   showDelaySetter?: boolean,
   hideLoadingIndicator?: boolean,
+  pageTitle?: string,
+  pageDescription?: string,
 }) {
+  const title = pageTitle
+    ? `${pageTitle} | ${DEFAULT_TITLE}`
+    : DEFAULT_TITLE
+  const description = pageDescription ?? DEFAULT_DESCRIPTION
+
   return (
     <LoadingIndicator hideLoadingIndicator={hideLoadingIndicator}>
       <Head>
-        <title>Hotwire for Frontend devs</title>
+        <title>{title}</title>
+        <meta name="description" content={description}/>
+        <meta property="og:title" content={title}/>
+        <meta property="og:description" content={description}/>
+        <meta property="og:type" content="website"/>
+        <meta property="og:site_name" content={DEFAULT_TITLE}/>
       </Head>
       <div className="bg-white flex p-1 items-start mx-4">
         {hideTopButton

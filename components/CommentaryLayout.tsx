@@ -6,10 +6,9 @@ import ChapterList from "@/components/ChapterList";
 export default function CommentaryLayout(
   {children, title, subtitle, section}: { children: ReactNode, title: string, subtitle: string, section: string }
 ) {
-  // We can use this to extract the TOC
   const htmlString = renderToString(children)
 
-  return <Layout hideTechLabel={true}>
+  return <Layout hideTechLabel={true} pageTitle={title} pageDescription={subtitle}>
 
     <div className="lg:max-w-6xl lg:mx-auto">
       <div className="hidden ml-2 max-h-full lg:w-72 lg:fixed lg:block">

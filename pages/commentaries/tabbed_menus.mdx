@@ -488,7 +488,7 @@ LayoutやParallel Routesを使うと、Client Componentを使わずにServer Com
 
 * どのタブを開いているかによってURLが変化します。つまり特定のタブを開いた状態をブックマークできる利点があります。これはTurbo Driveを使った場合、あるいはTurbo Framesで[`data-turbo-action`](https://turbo.hotwired.dev/handbook/frames#promoting-a-frame-navigation-to-a-page-visit)を設定した時と同じ効果です。
 * `loading.js`を配置することでローディングアニメーションが出せます
-* データフェッチはサーバ側で行いますが、動的なルート([Dynamic Rendering](https://nextjs.org/docs/app/building-your-application/rendering/server-components#dynamic-rendering))の場合は最初の`loading.js`ファイルまでしか[prefetchをしてくれません](https://nextjs.org/docs/app/api-reference/components/link#prefetch)。そのため、コンテンツが表示されるまでにかかる時間は短くなりません。[ReactでuseEffectを使った場合](/commentaries/new_tabbed_menus#tabs-comparison-with-react)とほぼ同じUXになります。
+* データフェッチはサーバ側で行いますが、動的なルート([Dynamic Rendering](https://nextjs.org/docs/app/building-your-application/rendering/server-components#dynamic-rendering))の場合は最初の`loading.js`ファイルまでしか[prefetchをしてくれません](https://nextjs.org/docs/app/api-reference/components/link#prefetch)。そのため、コンテンツが表示されるまでにかかる時間は短くなりません。[ReactでuseEffectを使った場合](/commentaries/tabbed_menus#tabs-comparison-with-react)とほぼ同じUXになります。
 
 ### Parallel Routes 実装方法 ===parallel-routes-implementation===
 
