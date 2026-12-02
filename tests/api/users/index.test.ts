@@ -19,7 +19,7 @@ describe('api/users', () => {
     const data = res._getJSONData() as User[]
     expect(data.length).toBe(10)
     const names = data.map((u: User) => u.name)
-    expect(names).toContain("Hogeta Hogeo")
-    expect(names).toContain("Piyota Piyogishi")
+    expect(names).toContain("山田 太郎")
+    expect(names).toContain("高橋 健太")
   })
 })

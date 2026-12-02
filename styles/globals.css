@@ -2,13 +2,14 @@
 @import "tailwindcss";
 
 @layer components {
+    /* Clear sticky chapter h1 (~4.5rem with padding) so section titles do not crowd under it */
     .mdx h2 {
-        @apply sticky bg-white top-12 scroll-mt-12 sm:top-12 sm:scroll-mt-12
+        @apply sticky bg-white top-[4.5rem] scroll-mt-[4.5rem] sm:top-[4.5rem] sm:scroll-mt-[4.5rem]
     }
 
     .mdx h3 {
         /*@apply sticky bg-white top-24 scroll-mt-24 sm:top-24 sm:scroll-mt-24*/
-        @apply scroll-mt-24 sm:scroll-mt-24
+        @apply scroll-mt-[6.5rem] sm:scroll-mt-[6.5rem]
     }
 
     .mdx blockquote {
@@ -17,6 +18,20 @@
 
     .mdx .text-gray-400 {
         @apply text-gray-600
+    }
+
+    /* Glossary / wide tables: keep horizontal scroll with a mobile edge cue */
+    .table-scroll {
+        @apply relative -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8;
+    }
+
+    .table-scroll::after {
+        content: "";
+        @apply pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent sm:hidden;
+    }
+
+    .table-scroll-hint {
+        @apply mb-2 text-xs text-gray-500 sm:hidden;
     }
 
 

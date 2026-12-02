@@ -26,7 +26,7 @@ export default function TabbedSegmentsIndexPage({products}: {products: Product[]
             <div className="mt-10">
               <div className="mb-2">
                 <label htmlFor="search" className="text-sm mr-2">Search</label>
-                <input id="search" type="search" className="border rounded p-1" placeholder="ステート維持確認用"/>
+                <input id="search" type="search" className="border rounded p-1" placeholder="ユーザー名で検索"/>
               </div>
               <div className="border-b border-gray-200">
                 <nav aria-label="Tabs" className="-mb-px flex space-x-8">

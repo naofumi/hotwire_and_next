@@ -66,8 +66,8 @@ export default function Layout({
         {hideTechLabel
           ? <span className="flex-none basis-48"></span>
           : <div className="flex-none basis-48 flex justify-end">
-            <div className="text-lg p-1 rounded bg-black text-white">
-              Next.js Pages router
+            <div className="text-xs px-2 py-1 rounded border border-gray-300 bg-gray-50 text-gray-600 self-start">
+              Next.js Pages Router
             </div>
           </div>}
       </div>
