@@ -5,10 +5,144 @@ import Image from "next/image"
 
 ## はじめに ===introduction===
 
-ポップアップはモーダルダイアログと非常によく似ていますが、画面の他の部分を隠さずないものです。モーダルは他の操作をブロックしませんが、ポップアップはブロックしません。
+ポップアップは[モーダルダイアログ](/commentaries/modal_dialogs)と見た目が近いUIですが、役割が違います。**ポップアップは背景を覆わず、背後の画面はそのまま操作できます**。一方の**モーダルは背後の操作をブロックし、閉じるまで他の操作を進めにくくします**。
 
-[HTMLの`<dialog>`要素](https://developer.mozilla.org/ja/docs/Web/HTML/Element/dialog)はモーダルもポップアップも対応する頃からわかる通り、実装もほとんど同じです。
+[HTMLの`<dialog>`要素](https://developer.mozilla.org/ja/docs/Web/HTML/Element/dialog)がモーダルと非モーダルの双方に対応していることからも分かる通り、表示そのものの実装はよく似ています。差が出るのは、**開閉をどう制御するか**と、**中身をサーバからどう読み込むか**です。
 
+ここではTurbo Framesに少しのJavaScriptを足してポップアップを作る方法を紹介します。デモは次の3つです。
+
+* [Hotwire: インラインJavaScript](/api/hotwire/popup)
+* [Hotwire: Stimulus](/api/hotwire/popup_stimulus)
+* [React: 条件付きレンダー](/popup)
+
+## JavaScriptを組み合わせる ===combining-javascript===
+
+[タブメニュー](/commentaries/tabbed_menus)では、ウェブUIの多くは「枠」が重要であり、Turbo Framesを使うとその枠の中へサーバレスポンスを差し込めることを説明しました。
+
+ポップアップも同じです。中身のHTMLはTurbo Frameで読み込み、**表示・非表示だけをJavaScriptで切り替えます**。部分置換はFramesに任せ、開閉という小さな振る舞いだけを手元のスクリプトで持つ、という分担です。
+
+## インラインJavaScriptで開閉する ===inline-javascript===
+
+[インラインJavaScript版のデモ](/api/hotwire/popup)では、`<body>`内に`showPopup()`と`hideAllPopups()`を置き、CSSの`hidden`クラスの付け外しで表示を制御しています。
+
+**templates/popup/index.ejs**
+```html
+<script>
+  function showPopup(eventTarget) {
+    hideAllPopups()
+    eventTarget.parentElement.querySelector("[data-js=user-detail-popup]")
+      .classList.remove('hidden')
+  }
+
+  function hideAllPopups() {
+    document.querySelectorAll("[data-js=user-detail-popup]")
+      .forEach((popup) => popup.classList.add('hidden'))
+  }
+</script>
+```
+
+各行のアイコンリンクは、対応するポップアップ枠を開きつつ、Turbo Frameへ詳細をロードします。
+
+**templates/popup/_users.ejs**
+```html
+<a onclick="showPopup(this)"
+   href="/api/hotwire/popup/user?id=<%= user.id %>"
+   data-turbo-frame="user-detail-frame-<%= user.id %>">
+  ...
+</a>
+<div data-js="user-detail-popup" class="hidden absolute ...">
+  ...
+  <turbo-frame id="user-detail-frame-<%= user.id %>">
+    <div>
+      <img src="/images/rocket.gif" alt="loader" class="m-auto w-16 h-16"/>
+    </div>
+  </turbo-frame>
+</div>
+```
+
+* `onclick`でポップアップの枠を先に表示します
+* `href`と`data-turbo-frame`で、枠内のTurbo FrameだけをサーバHTMLで置換します
+* 最初はローダー画像が入っているので、遅延があるときもフィードバックが残ります
+
+この規模ならインラインでも十分ですが、非同期更新が増えるとイベントの見通しが悪くなりがちです。Hotwireではその整理役として[Stimulus](https://stimulus.hotwired.dev)を使うので、同じUIのStimulus版も用意しています。
+
+## Stimulusで開閉する ===stimulus===
+
+[Stimulus版のデモ](/api/hotwire/popup_stimulus)では、開閉ロジックを`popup`コントローラに移しています。HTML側は`data-controller`と`data-action`で振る舞いを宣言するだけです。
+
+<figure className="my-4">
+  <figcaption className="font-bold">HotwireではTurboで置換し、Stimulusで小さな振る舞いを足す</figcaption>
+  <Image src={hotwireJavascriptImage} alt="Hotwire Turbo plus Stimulus" />
+</figure>
+
+**public/hotwire/javascript/popup_controller.js**
+```js
+import {Controller} from "/hotwire/javascript/stimulus.js"
+
+export default class extends Controller {
+  static targets = ["popupWindow"]
+
+  showPopup(event) {
+    this.hideAllPopups()
+    this.popupWindowTarget.classList.remove('hidden')
+  }
+
+  hideAllPopups() {
+    document.querySelectorAll("[data-js=user-detail-popup]:not(.hidden)")
+      .forEach((popup) => popup.classList.add('hidden'))
+  }
+}
+```
+
+**templates/popup_stimulus/_users.ejs（抜粋）**
+```html
+<tr data-controller="popup">
+  <a data-action="click->popup#showPopup"
+     href="/api/hotwire/popup_stimulus/user?id=<%= user.id %>"
+     data-turbo-frame="user-detail-frame-<%= user.id %>">
+    ...
+  </a>
+  <div data-js="user-detail-popup"
+       data-popup-target="popupWindow"
+       data-action="keydown.esc@window->popup#hideAllPopups:prevent:stop"
+       class="hidden absolute ...">
+    ...
+  </div>
+</tr>
+```
+
+* `onclick`属性をやめ、`data-action`でコントローラメソッドへ接続します
+* Escキーでのクローズも、Stimulusのキーボードフィルタで短い宣言にできます
+* コントローラは再利用しやすく、どのHTMLがどの振る舞いを持つかも読み取りやすくなります
+
+モーダルの章でも触れた通り、**Hotwire流はJavaScriptをゼロにすることではなく、必要最小限に抑えること**です。ポップアップはその良い例です。
+
+## Reactの条件付きレンダー ===react-conditional-rendering===
+
+[React版のデモ](/popup)では、[条件付きレンダー](https://ja.react.dev/learn/conditional-rendering)でポップアップの表示・非表示を切り替えています。
+
+**components/popup/UsersList.tsx（抜粋）**
+```tsx
+{showUserDetailKey === user.id
+  ? <div className="absolute z-10 ...">
+      <UserPopup id={showUserDetailKey}/>
+    </div>
+  : null
+}
+```
+
+条件付きレンダーでは、非表示時にコンポーネントがDOMから消えます。そのため`UserPopup`が持っていた取得済みデータも消え、同じユーザを再度開いても、ローダー表示からやり直しになります。
+
+Hotwire側のようにCSSの`hidden`（実質的には`display: none`）で切り替えると、ポップアップはDOMに残ります。再表示時は古いデータをすぐ見せつつ、裏で最新を取りに行く動きになります。ポップアップ内の時刻表示を見ると、その差が確認できます。
+
+古いデータを一瞬も出したくない場合は、Turbo Frameがロード中に付与する`busy`属性をCSSで拾って中身を隠すか、開閉時に枠の中身をクリアする方法もあります。
+
+### まとめ ===summary===
+
+* ポップアップはモーダルと違い、背景を隠しません。背後の操作もブロックしません
+* 中身の取得はTurbo Frames、開閉はわずかなJavaScript、という分担で実装できます
+* 小さく始めるならインラインJavaScript、整理するならStimulusが向いています
+* Reactの条件付きレンダーは実装が素直ですが、非表示でステートが消える点に注意が必要です
 
 
 export default function Popups({children}) {

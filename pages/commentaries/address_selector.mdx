@@ -1,0 +1,92 @@
+import MDXRenderer from "../../components/MDXRenderer";
+import CommentaryLayout from "../../components/CommentaryLayout";
+
+## はじめに ===introduction===
+
+住所入力のような**階層プルダウンメニュー**は、都道府県を選ぶと市区町村が絞られ、さらに郵便番号候補が変わる、といった段階的な部分更新が必要です。つまりインタラクティブなフォームの典型例です。
+
+ここではTurbo Framesを中心に、ネストできない`form`の制約をどう避けるか、外部APIをどう仲介するかを整理します。デモは次の3つです。
+
+* [Hotwire: Turbo Frames](/api/hotwire/address_selector)
+* [Hotwire: Turbo Streams](/api/hotwire/address_selector_streams)
+* [React: useEffect](/address_selector)
+
+## インタラクティブなフォームと部分更新 ===interactive-forms===
+
+階層メニューでは、選択のたびに**セレクト群だけ**を差し替えたいです。ページ全体をリロードすると、フォーカスやスクロール、他フィールドの入力が失われやすいからです。
+
+[Turbo Frames版](/api/hotwire/address_selector)では、住所セレクト一式を`turbo-frame#address-selector`で囲み、都道府県や市区町村の変更時にその枠だけを再描画します。外側の見出しや説明文はそのまま残ります。
+
+## ネストできないformとJavaScript送信 ===nested-forms===
+
+Hotwireはできるだけ`a`タグや`form`タグでリクエストを送ります。ところがインタラクティブなフォームでは、それが障害になることがあります。HTMLでは`form`をネストできないため、**大きな入力フォームの一部だけを更新するリクエスト**を、内側の別`form`では送れないのです。
+
+そこで本デモでは、セレクト変更時にJavaScriptからTurboのリクエストを送っています。`formlike` Stimulusコントローラが選択値を集め、[`Turbo.visit`](https://turbo.hotwired.dev/reference/drive#turbo.visit)で枠付きナビゲーションを行います。
+
+**templates/address_selector/_address_selector.ejs（抜粋）**
+```html
+<turbo-frame id="address-selector"
+             data-controller="formlike"
+             data-formlike-action-value="/api/hotwire/address_selector"
+             data-formlike-turbo-frame-value="address-selector">
+  <select name="code"
+          data-formlike-target="sendable"
+          data-action="change->formlike#send">
+    ...
+  </select>
+  ...
+</turbo-frame>
+```
+
+**public/hotwire/javascript/formlike_controller.js（抜粋）**
+```js
+send() {
+  if (this.turboFrameValue) {
+    Turbo.visit(this.#actionUrl(), {frame: this.turboFrameValue})
+  } else {
+    Turbo.visit(this.#actionUrl())
+  }
+}
+```
+
+* 画面上は普通の`<select>`ですが、変更イベントでクエリ付きURLを組み立てます
+* `Turbo.visit(..., {frame: "address-selector"})`により、指定フレームだけが更新されます
+* 公式の`request.js`でも同様の送信はできますが、別ライブラリであること自体が示す通り、まずは`Turbo.visit`を優先するのがHotwireらしい選択です
+
+[Turbo Streams版](/api/hotwire/address_selector_streams)も同じUIです。こちらは`responseKind: "turbo-stream"`で断片を受け取り、セレクト群を置換します。Framesで十分なケースが多いですが、複数箇所を同時に差し替えたいときはStreamsが選択肢になります。
+
+## 外部APIとBFF ===bff===
+
+住所データは無料の郵便番号検索サービス[ポストくん](https://postcode.teraren.com)を利用しています。公開APIなので秘密キーは不要ですが、一般の外部APIではキーをサーバ側に置くことが多いです。
+
+そのためReact版ではブラウザから外部APIを直接叩かず、[`/api/address_selector`](/api/address_selector)をBFFとして挟んでいます。選択値が変わるたびにこのJSON APIへ問い合わせ、選択肢を更新します。
+
+**pages/address_selector/index.tsx（抜粋）**
+```tsx
+useEffect(() => {
+  const query = {code, city}
+  const urlString = new URLSearchParams(query).toString()
+  fetch(`/api/address_selector?${urlString}`)
+    .then(res => res.json())
+    .then(data => setOptionsData(data))
+}, [code, city])
+```
+
+Hotwire側でも、テンプレートを返すエンドポイントが同じ郵便番号リポジトリを読むため、外部APIの詳細はサーバに閉じ込めています。ブラウザはHTML（またはJSON）だけを受け取ります。
+
+### まとめ ===summary===
+
+* 階層メニューは、選択のたびに枠内だけを更新する部分置換の問題です
+* ネストできない`form`を避けるため、変更イベントから`Turbo.visit`でFrames更新するのが素直です
+* 外部APIはBFF経由にすると、秘密キーやCORSの扱いをサーバに寄せられます
+* Reactでも同じ段階的絞り込みは`useEffect`とJSON APIで実現できます。差は「HTMLを返すかJSONを返すか」に近いです
+
+
+export default function AddressSelector({children}) {
+  return <CommentaryLayout
+    title="Hierarchical Menus"
+    subtitle="階層プルダウンメニュー"
+    section="Commentary">
+    <MDXRenderer>{children}</MDXRenderer>
+  </CommentaryLayout>
+}

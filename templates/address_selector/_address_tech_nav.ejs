@@ -1,17 +1,22 @@
-<div class="mt-8 flex flex-wrap gap-2 justify-center">
-  <a href="/api/hotwire/address_selector"
-     class="<%= selected === "turbo_frames" ? " btn-primary" : " btn-outline-primary" %>"
-  >
-    Turbo Frames
-  </a>
-  <a href="/api/hotwire/address_selector_streams"
-     class="<%= selected === "turbo_streams" ? " btn-primary" : " btn-outline-primary" %>"
-  >
-    Turbo Streams
-  </a>
-  <a href="/address_selector"
-     class="<%= selected === "use_effect" ? " btn-primary" : " btn-outline-primary" %>"
-  >
-    Next.js useEffect
-  </a>
+<div>
+  <p class="mb-3 text-center text-sm">
+    <a href="/commentaries/address_selector" class="text-orange-600 hover:underline">← 解説に戻る</a>
+  </p>
+  <div class="mt-2 flex flex-wrap gap-2 justify-center" data-turbo="false">
+    <a href="/api/hotwire/address_selector"
+       class="<%= selected === "turbo_frames" ? " btn-primary" : " btn-outline-primary" %>"
+    >
+      Turbo Frames
+    </a>
+    <a href="/api/hotwire/address_selector_streams"
+       class="<%= selected === "turbo_streams" ? " btn-primary" : " btn-outline-primary" %>"
+    >
+      Turbo Streams
+    </a>
+    <a href="/address_selector"
+       class="<%= selected === "use_effect" ? " btn-primary" : " btn-outline-primary" %>"
+    >
+      Next.js useEffect
+    </a>
+  </div>
 </div>
