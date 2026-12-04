@@ -12,13 +12,13 @@ export default function Tabs({selectedTab}: { selectedTab: number }) {
               href="/tabbed_segments_app/users"
               className={selectedTab === 0 ? selectedClasses : nonSelectedClasses}
         >
-          Users
+          ユーザー
         </Link>
         <Link key={1}
               href="/tabbed_segments_app/products"
               className={selectedTab === 1 ? selectedClasses : nonSelectedClasses}
         >
-          Products
+          商品
         </Link>
       </nav>
     </div>
