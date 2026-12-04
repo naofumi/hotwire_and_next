@@ -1,22 +1,23 @@
-// https://tailwindui.com/components/marketing/sections/cta-sections#component-25ce2a81d17545994655ccc4062651a4
 import Head from "next/head";
 import Layout from "@/components/Layout";
 import H2WithHash from "@/components/H2WithHash";
 import StyledLink from "@/components/StyledLink";
 import PrimaryButtonWithLink from "@/components/PrimaryButtonWithLink";
 import {ChapterListFromHeaders} from "@/components/ChapterList";
+import ChapterCard from "@/components/ChapterCard";
+import DelaySetter from "@/components/DelaySetter";
 
 const chapterHeaders = [
-  {level: 2, link: "#hotwire-vs-nextjs", name: "HotwireとNext.jsをちゃんと見て比較しよう"},
-  {level: 2, link: "#page-transition", name: "ページ遷移: Turbo Drive"},
-  {level: 2, link: "#tabbed-menu", name: "タブメニュー: Turbo Frames"},
-  {level: 2, link: "#details-panel", name: "詳細パネル: Turbo Frames"},
-  {level: 2, link: "#loading-animations", name: "ローディングアニメーション問題: Turbo Frames"},
-  {level: 2, link: "#modal", name: "モーダルダイアログ: Turbo Frames"},
-  {level: 2, link: "#popup", name: "ポップアップ: Turbo Frames"},
-  {level: 2, link: "#live-search", name: "ライブ検索: Turbo Frames"},
-  {level: 2, link: "#hierarchical-menus", name: "階層プルダウンメニュー: Turbo Frames"},
-  {level: 2, link: "#turbo-streams", name: "複数箇所の更新（カート）：Turbo Streams"},
+  {level: 2, link: "#hotwire-vs-nextjs", name: "HotwireとNext.jsを比較する"},
+  {level: 2, link: "#page-transition", name: "ページ遷移"},
+  {level: 2, link: "#tabbed-menu", name: "タブメニュー"},
+  {level: 2, link: "#details-panel", name: "詳細パネル"},
+  {level: 2, link: "#loading-animations", name: "ローディングアニメーション"},
+  {level: 2, link: "#modal", name: "モーダルダイアログ"},
+  {level: 2, link: "#popup", name: "ポップアップ"},
+  {level: 2, link: "#live-search", name: "ライブ検索"},
+  {level: 2, link: "#hierarchical-menus", name: "階層プルダウンメニュー"},
+  {level: 2, link: "#turbo-streams", name: "複数箇所の更新（カート）"},
   {level: 2, link: "#security", name: "セキュリティ"},
   {level: 2, link: "#glossary", name: "用語集"},
   {level: 2, link: "#instructions", name: "サイトの使い方"},
@@ -24,7 +25,7 @@ const chapterHeaders = [
 
 export default function IndexPage() {
   return (
-    <Layout hideTechLabel={true} hideTopButton={true} hideTitle={true} showDelaySetter={true}>
+    <Layout hideTechLabel={true} hideTopButton={true} hideTitle={true} showDelaySetter={false}>
       <Head>
         <title>Hotwire for Frontend Developers</title>
         <meta
@@ -32,309 +33,201 @@ export default function IndexPage() {
           content="React/Next.jsに詳しいフロントエンドエンジニア向けに、動くデモでHotwireとNext.jsを比較する入門サイトです。"
         />
       </Head>
-      <div className="bg-white">
-        <div className="px-6 py-24 sm:px-6 sm:py-32 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              Hotwire for Frontend Developers
-            </h1>
-            <h2
-              className="mt-4 text-2xl font-bold tracking-tight text-gray-900 sm:text-2xl">フロントエンドエンジニアのためのHotwire入門</h2>
 
-            <div className="mt-8 max-w-xl text-left mx-auto">
-              <ChapterListFromHeaders headers={chapterHeaders}/>
-            </div>
-
-            <article>
-              <H2WithHash id="hotwire-vs-nextjs">
-                HotwireとNext.jsをちゃんと見て比較しよう
-              </H2WithHash>
-              <p className="text-left mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600">
-                本サイトでは、React/Next.jsに詳しいフロントエンドエンジニアを対象に、<strong>実際に動くコードと実際に動くデモ</strong>を体感しながら <strong>HotwireとReact/Next.jsを比較します</strong>。
-              </p>
-
-              <p className="text-left mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600">
-                各技術でのUIの作り方を伝えるだけでなく、さまざまな状況での動きを確認していただくために、仕組みや限界も紹介します。そのため、かなり細部の議論もしています。
-              </p>
-
-              <div className="text-left mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600">
-                <ul className="ml-4 my-4 space-y-2 ">
-                  <li>HotwireでもNext.jsと同等か、それ以上のUI/UXが実現できます。<strong>「Hotwireは簡単だけど、React/Next.jsの方が優れたUI/UXが作れる」というのは、かなり特殊なものでない限りは誤解です</strong>
-                  </li>
-                  <li>Hotwireはバックエンド非依存です。Rails, Laravel, Django, Go,
-                    Nodeでも関係なく動きます。実際、本サイトのHotwireコードはNext.js
-                    API Routesで動かしています
-                  </li>
-                </ul>
-              </div>
-
-              <p
-                className="text-left mx-auto mt-2 max-w-2xl text-lg leading-8 text-gray-600">本サイトのコードは<StyledLink
-                href="https://github.com/naofumi/hotwire_and_next">GitHub</StyledLink>に公開しています。また<StyledLink
-                href="https://zenn.dev/naofumik/articles/8849c2e8feecc0">Kamalを使ってさくらのVPSサーバ</StyledLink>で
-                <StyledLink href="https://hotwire-n-next.castle104.com">デプロイ・公開</StyledLink>しています。実際に触って、さらにコードを見て、上記が誇張かどうかを確認していただければと思います。
-              </p>
-              <div className="text-center my-12 text-xl tracking-wider">
-                <StyledLink href="/about">
-                  Hotwireについてもっと詳しく...
-                </StyledLink>
-              </div>
-
-
-              <div className="mt-6">
-                <div className="youtube-video-container max-w-xl mx-auto">
-                  <iframe className="aspect-video" width="560" height="315"
-                          src="https://www.youtube.com/embed/fzd8Xn18eFw?si=SNmev3E43NsgTYFl"
-                          title="YouTube video player" frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
-                </div>
-              </div>
-            </article>
-
-            <div className="gap-8 mt-16 sm:flex">
-              <article className="mb-8 sm:mb-0 flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="page-transition">
-                  ページ遷移: Turbo Drive
-                </H2WithHash>
-                <p className="mt-8 leading-6 text-gray-600">
-                  ウェブサイトのUI/UXにはページ遷移の体感が大きく影響します。
-                </p>
-                <p className="mt-2 leading-6 text-gray-600">
-                  ダイナミックなコンテンツのサイトでは、一般に<strong>Hotwireの方が高速なUI/UXになります</strong>。
-                </p>
-                <div className="text-center my-12 text-xl tracking-wider">
-                  <StyledLink href="/commentaries/page_transitions">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-                <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-                  <PrimaryButtonWithLink href="/api/hotwire/users">
-                    ページ遷移
-                  </PrimaryButtonWithLink>
-                </div>
-              </article>
-              <article className="flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="tabbed-menu">
-                  タブメニュー: Turbo Frames
-                </H2WithHash>
-                <p className="mt-8 leading-6 text-gray-600">
-                  タブメニューを例に、データをサーバから取得し、画面を部分的に書き換える方法を比較します。
-                </p>
-                <p className="mt-2 leading-6 text-gray-600">
-                  <strong>Turbo Framesは非常に簡便な解決策を提供します。</strong>
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/tabbed_menus">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <a href="/api/hotwire/tabbed_segments_turboframes"
-                     className="btn-primary"
-                     data-turbo="false">タブメニューUI</a>
-                </div>
-              </article>
-            </div>
-
-            <div className="mt-8 sm:flex gap-8">
-              <article className="mb-8 sm:mb-0 flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="details-panel">
-                  詳細パネル: Turbo Frames
-                </H2WithHash>
-                <p className="mt-8 leading-6 text-gray-600">
-                  表の中にあるボタンをクリックして、詳細をパネルに表示するUIです。メールアプリなどでよく見かけるタイプのUIです。
-                </p>
-                <p className="mt-2 leading-6 text-gray-600">
-                  タブメニューとよく似ていますが、画面上で離れている要素が互いに連携する点が異なります。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/details_panel">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <a href="/api/hotwire/details_panel"
-                     className="btn-primary"
-                     data-turbo="false">詳細パネルUI</a>
-                </div>
-              </article>
-              <article className="flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="loading-animations">
-                  ローディングアニメーション問題: Turbo Frames
-                </H2WithHash>
-                <p className="mt-8 leading-6 text-gray-600">
-                  レスポンスが遅いサイトでは、ユーザに適切にフィードバックを与えないと不安にさせてしまいます。
-                </p>
-                <p className="mt-2 leading-6 text-gray-600">
-                  AJAX/fetchで非同期通信をするサイトでは、これを見落としがちです。
-                  Hotwireでこの問題を解決する方法を解説します。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/loading_animations">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-              </article>
-            </div>
-
-            <div className="mt-8 sm:flex gap-8">
-              <article className="mb-8 sm:mb-0 flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="modal">
-                  モーダルダイアログ: Turbo Frames
-                </H2WithHash>
-                <p className="mt-8 leading-6 text-gray-600">
-                  モーダルダイアログはUI要素として非常によく使われています。作り方もたくさんあります。
-                </p>
-                <p className="mt-2 leading-6 text-gray-600">
-                  HotwireでカスタムJavaScriptを使わない方法からReact Server
-                  ComponentのLayoutを使う方法まで各種紹介・比較します。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/modal_dialogs">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <a href="/api/hotwire/modal_w_js"
-                     className="btn-primary"
-                     data-turbo="false">モーダルUI</a>
-                </div>
-              </article>
-              <article className="flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="popup">
-                  ポップアップ: Turbo Frames
-                </H2WithHash>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  Turbo
-                  Framesはサーバにリクエストを送り、画面を部分的に書き換えるだけでも多くのウェブUIが実装できます。<br/>カスタムのJavaScriptを少し追加すると、さらに可能性が増える例です。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/popups">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <a href="/api/hotwire/popup_stimulus"
-                     className="btn-primary"
-                     data-turbo="false">ポップアップUI</a>
-                </div>
-              </article>
-            </div>
-
-            <div className="mt-8 sm:flex gap-8">
-              <article className="mb-8 sm:mb-0 flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="live-search">
-                  ライブ検索: Turbo Frames
-                </H2WithHash>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  リアルタイムで検索をするUIです。AJAX/fetchによる非同期通信を使ったUIの代表例にも見えますが、実はほとんどMPAで実現できます。ここではわずかに足りない部分をHotwireで補う方法を紹介します。ブラウザステートがHotwireでも重要であることが確認できると思います。
-                </p>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  またReact useEffectによるリアルタイム検索のコードとUI/UXとも比較します。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/live_search">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <a href="/api/hotwire/live_search"
-                     className="btn-primary"
-                     data-turbo="false">ライブ検索</a>
-                </div>
-              </article>
-              <article className="flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="hierarchical-menus">
-                  階層プルダウンメニュー: Turbo Frames
-                </H2WithHash>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  動的に、階層的に絞り込まれるプルダウンメニューを使って、住所を入力していくUIを作ります。Turbo
-                  Streamsはもちろん、Turbo Framesでも作成できます。HTMLの制約で<code>form</code>タグのネストができないため、JavaScriptでプルダウンメニューのステートを取り込みます。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <span className="text-gray-600 text-base">
-                    解説は準備中（デモは利用可）
-                  </span>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <a href="/api/hotwire/address_selector"
-                     className="btn-primary"
-                     data-turbo="false">住所入力UI</a>
-                </div>
-              </article>
-            </div>
-
-            <div className="mt-8 sm:flex gap-8">
-              <article className="mb-8 sm:mb-0 flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="turbo-streams">
-                複数箇所の更新（カート）：Turbo Streams
-                </H2WithHash>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  インタラクティブUIに必要な部分置換の大半はTurbo DriveやTurbo Framesで十分です。
-                  しかしTurbo Streamsが必要なケースもあります。そのようなケースの１つとして、画面の複数箇所を更新するショッピングカートの例を紹介します。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/turbo_streams">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <a href="/api/hotwire/cart_streams"
-                     className="btn-primary"
-                     data-turbo="false">複数箇所の更新（カート）</a>
-                </div>
-              </article>
-              <article className="flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="security">
-                  セキュリティ
-                </H2WithHash>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  Next.jsのSSRやServer Componentsでは開発者がJSON
-                  APIを設計する必要はありません。状況に応じて、フレームワークが自動的にJSON(もしくはJSONに似た形式)にデータを変換し、ブラウザに送ります。
-                </p>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  これを理解していないと機密データを漏洩してしまう可能性がありますので、解説します。
-                </p>
-                <div className={`text-center my-12 text-xl tracking-wider`}>
-                  <StyledLink href="/commentaries/security">
-                    解説はこちら...
-                  </StyledLink>
-                </div>
-              </article>
-            </div>
-
-
-            <div className="mt-8 sm:flex gap-8">
-              <article className="mb-8 sm:mb-0 flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="glossary">
-                  用語集
-                </H2WithHash>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  フロントエンドの技術評価で登場する用語を解説し、定義します。
-                </p>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <StyledLink href="/commentaries/glossary">
-                    用語集はこちら...
-                  </StyledLink>
-                </div>
-              </article>
-              <article className="flex-1 px-6 py-8 rounded-lg border border-gray-200 text-left">
-                <H2WithHash id="instructions">
-                  サイトの使い方
-                </H2WithHash>
-                <p className="text-left mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600">
-                  このサイトの機能と使い方を紹介します。
-                </p>
-                <div className="mt-10 flex items-center justify-center gap-x-6">
-                  <StyledLink href="/commentaries/instructions">
-                    サイトの機能と使い方はこちら...
-                  </StyledLink>
-                </div>
-              </article>
-            </div>
-
+      <section className="relative overflow-hidden bg-gradient-to-b from-orange-50/80 via-white to-white">
+        <div className="mx-auto max-w-3xl px-6 pb-16 pt-20 text-center sm:px-8 sm:pb-20 sm:pt-28">
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+            Hotwire for Frontend Developers
+          </h1>
+          <p className="mt-5 text-xl font-medium text-gray-800 sm:text-2xl">
+            フロントエンドエンジニアのためのHotwire入門
+          </p>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-gray-600 sm:text-lg">
+            動くデモで、HotwireとReact/Next.jsのUIを並べて比較します。
+          </p>
+          <div className="mt-10">
+            <PrimaryButtonWithLink href="/commentaries/page_transitions">
+              最初の比較を読む
+            </PrimaryButtonWithLink>
           </div>
+        </div>
+      </section>
+
+      <div className="bg-white px-6 pb-24 sm:px-8 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <article className="mx-auto max-w-2xl">
+            <H2WithHash id="hotwire-vs-nextjs">
+              HotwireとNext.jsを比較する
+            </H2WithHash>
+
+            <p className="mt-6 text-lg leading-8 text-gray-600">
+              React/Next.jsに詳しいフロントエンドエンジニア向けに、
+              <strong>実際に動くコードとデモ</strong>で
+              <strong>HotwireとReact/Next.jsを比較</strong>します。
+              作り方だけでなく、仕組みと限界も見られるようにしています。
+            </p>
+
+            <ul className="mt-6 ml-4 space-y-3 text-lg leading-8 text-gray-600">
+              <li>
+                HotwireでもNext.jsと同等か、それ以上のUI/UXが実現できます。
+                「Hotwireは簡単だがReactの方がUIが優れる」というのは、特殊な要件を除けば誤解です。
+              </li>
+              <li>
+                Hotwireはバックエンド非依存です。Railsに限らず Laravel、Django、Go、Nodeでも動きます。
+                本サイトのHotwire実装はNext.js API Routes上で動かしています。
+              </li>
+            </ul>
+
+            <p className="mt-6 text-lg leading-8 text-gray-600">
+              ソースは
+              <StyledLink href="https://github.com/naofumi/hotwire_and_next">GitHub</StyledLink>
+              で公開しています。
+              <StyledLink href="https://zenn.dev/naofumik/articles/8849c2e8feecc0">Kamal + さくらのVPS</StyledLink>
+              へのデプロイ手順も記事にまとめています。
+            </p>
+
+            <p className="mt-8 text-base text-gray-600">
+              <StyledLink href="/about">Hotwireについてもっと詳しく</StyledLink>
+            </p>
+
+            <div className="mt-10">
+              <div className="youtube-video-container mx-auto max-w-xl">
+                <iframe
+                  className="aspect-video"
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/fzd8Xn18eFw?si=SNmev3E43NsgTYFl"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </article>
+
+          <nav aria-label="目次" className="mx-auto mt-16 max-w-xl">
+            <ChapterListFromHeaders headers={chapterHeaders}/>
+          </nav>
+
+          <section aria-label="各章" className="mt-20">
+            <div className="grid gap-x-12 gap-y-4 sm:grid-cols-2">
+              <ChapterCard
+                id="page-transition"
+                title="ページ遷移"
+                techLabel="Turbo Drive"
+                summary="動的コンテンツでは、一般にHotwireの方がページ遷移の体感が速くなります。"
+                actionHref="/commentaries/page_transitions"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="tabbed-menu"
+                title="タブメニュー"
+                techLabel="Turbo Frames"
+                summary="サーバから取得したデータで画面を部分更新する、もっとも基本的なパターンです。"
+                actionHref="/commentaries/tabbed_menus"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="details-panel"
+                title="詳細パネル"
+                techLabel="Turbo Frames"
+                summary="表の行から離れたパネルへ詳細を出す、メールアプリ型のUIです。"
+                actionHref="/commentaries/details_panel"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="loading-animations"
+                title="ローディングアニメーション"
+                techLabel="Turbo Frames"
+                summary="遅いレスポンスでも不安を与えないフィードバックを、Hotwireでどう付けるかを見ます。"
+                actionHref="/commentaries/loading_animations"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="modal"
+                title="モーダルダイアログ"
+                techLabel="Turbo Frames"
+                summary="カスタムJSなしのHotwireから、React Server ComponentsのLayoutまでを比較します。"
+                actionHref="/commentaries/modal_dialogs"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="popup"
+                title="ポップアップ"
+                techLabel="Turbo Frames"
+                summary="部分置換に少しのJavaScriptを足すと、表現の幅がどこまで広がるかを示します。"
+                actionHref="/commentaries/popups"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="live-search"
+                title="ライブ検索"
+                techLabel="Turbo Frames"
+                summary="ほぼMPAで足りるリアルタイム検索に、Hotwireで不足分だけを足す方法です。"
+                actionHref="/commentaries/live_search"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="hierarchical-menus"
+                title="階層プルダウンメニュー"
+                techLabel="Turbo Frames"
+                summary="住所入力のように、動的に絞り込まれる階層メニューを組み立てます。"
+                actionHref="/api/hotwire/address_selector"
+                actionLabel="デモを試す"
+                actionExternal
+                note="解説は準備中（デモは利用可）"
+              />
+              <ChapterCard
+                id="turbo-streams"
+                title="複数箇所の更新（カート）"
+                techLabel="Turbo Streams"
+                summary="DriveやFramesでは足りない、画面の複数箇所を同時に更新するケースです。"
+                actionHref="/commentaries/turbo_streams"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="security"
+                title="セキュリティ"
+                summary="SSRやServer Componentsが自動で送るデータに、機密が混ざる落とし穴を解説します。"
+                actionHref="/commentaries/security"
+                actionLabel="解説を読む"
+              />
+              <ChapterCard
+                id="glossary"
+                title="用語集"
+                summary="フロントエンドの技術評価で登場する用語を定義します。"
+                actionHref="/commentaries/glossary"
+                actionLabel="用語集を開く"
+              />
+              <ChapterCard
+                id="instructions"
+                title="サイトの使い方"
+                summary="各デモの見方と、通信遅延（Delay）の設定方法を説明します。"
+                actionHref="/commentaries/instructions"
+                actionLabel="使い方を読む"
+              />
+            </div>
+          </section>
+
+          <section
+            id="delay"
+            className="mx-auto mt-16 max-w-3xl border-t border-gray-200 px-2 py-10 text-left"
+          >
+            <h2 className="text-xl font-bold tracking-tight text-gray-900">
+              ネットワーク遅延の再現
+            </h2>
+            <p className="mt-4 text-base leading-7 text-gray-600">
+              デモには遅延を付けて体感を揃えられます。遅い回線でのローディング挙動を確認するときに使ってください。
+              詳細は
+              <StyledLink href="/commentaries/instructions">サイトの使い方</StyledLink>
+              にも記載しています。
+            </p>
+            <div className="mt-6">
+              <DelaySetter/>
+            </div>
+          </section>
         </div>
       </div>
     </Layout>
