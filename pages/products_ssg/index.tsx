@@ -18,7 +18,7 @@ export default function ProductsSsgIndex({products}: {products: Product[]}) {
           <div className="sm:flex sm:items-center">
             <div className="sm:flex-auto">
               <h1 className="demo-h1">Next.js SSG画面遷移</h1>
-              <h2 className="demo-h2">Products</h2>
+              <h2 className="demo-h2">商品</h2>
             </div>
           </div>
           <div className="mt-8 flow-root">
@@ -31,7 +31,7 @@ export default function ProductsSsgIndex({products}: {products: Product[]}) {
                         className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pl-0">
                       商品名</th>
                     <th scope="col"
-                        className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Catalog Number
+                        className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">品番
                     </th>
                     <th scope="col"
                         className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">

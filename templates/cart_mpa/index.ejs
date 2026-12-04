@@ -5,7 +5,7 @@
       <h1 class="demo-h1">複数箇所更 (ショッピングカート)</h1>
       <%- include("../cart_streams/_tech_nav", {selected: "mpa"}) %>
       <div class="flex justify-between">
-        <h2 class="demo-h2">Products</h2>
+        <h2 class="demo-h2">商品</h2>
         <div class="flex">
           <form method="post" action="/api/hotwire/cart_mpa/reset">
             <button type="submit" class="p-1 mr-4 border rounded border-orange-600 text-orange-600">Clear Cart
@@ -26,7 +26,7 @@
           <tr class="divide-x divide-gray-200">
             <th scope="col" class="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pl-0">
               商品名</th>
-            <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Catalog Number</th>
+            <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">品番</th>
             <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">価格</th>
             <th scope="col" class="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
               在庫

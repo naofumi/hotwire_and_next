@@ -36,7 +36,7 @@ export default async function TabbedSegmentsProductsPage() {
                       className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pl-0">
                     商品名</th>
                   <th scope="col"
-                      className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Catalog Number
+                      className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">品番
                   </th>
                   <th scope="col"
                       className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">

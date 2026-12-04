@@ -22,7 +22,7 @@ export default function UsersSsrIndex({users}: { users: User[]}) {
           <div className="sm:flex sm:items-center">
             <div className="sm:flex-auto">
               <h1 className="demo-h1">Next.js Pages Router SSR画面遷移</h1>
-              <h2 className="demo-h2">Users</h2>
+              <h2 className="demo-h2">ユーザー</h2>
             </div>
           </div>
           <div className="mt-8 flow-root">
