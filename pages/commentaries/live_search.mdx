@@ -52,7 +52,7 @@ export default async function handler(
 **templates/live_search_mpa/index.ejs**
 ```html
 <form method="get">
-  <label for="search" class="text-sm mr-2">Search</label>
+  <label for="search" class="text-sm mr-2">検索</label>
   <input id="search" type="search"
          oninput="this.form.requestSubmit()"
          name="query"
@@ -95,7 +95,7 @@ Hotwireの[Turbo Driveには、Morphingという機能があります](https://t
 <%- include("../layouts/header_morph.ejs") -%>
 ...
 <form method="get" data-turbo-action="replace">
-  <label for="search" class="text-sm mr-2">Search</label>
+  <label for="search" class="text-sm mr-2">検索</label>
   <input id="search" type="search"
          oninput="this.form.requestSubmit()"
          name="query"
@@ -133,7 +133,7 @@ Hotwireの[Turbo Driveには、Morphingという機能があります](https://t
 ```html
   ...
   <form method="get" data-turbo-frame="search-results">
-    <label for="search" class="text-sm mr-2">Search</label>
+    <label for="search" class="text-sm mr-2">検索</label>
     <input id="search" type="search"
            oninput="this.form.requestSubmit()"
            name="query"
@@ -193,7 +193,7 @@ export default function LiveSearchIndex() {
   return (
     ...
     <div className="mb-2">
-      <label htmlFor="search" className="text-sm mr-2">Search</label>
+      <label htmlFor="search" className="text-sm mr-2">検索</label>
       <input id="search" type="search"
              onChange={(e) => handleSearch(e.target.value)}
              className="border rounded p-1"/>

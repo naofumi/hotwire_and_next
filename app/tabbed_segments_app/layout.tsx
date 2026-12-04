@@ -13,7 +13,7 @@ export default function TabbedSegmentsLayout(
           <TabbedSegmentTechNav selected="parallel"/>
           <div className="mt-10">
             <div className="mb-2">
-              <label htmlFor="search" className="text-sm mr-2">Search</label>
+              <label htmlFor="search" className="text-sm mr-2">検索</label>
               <input id="search" type="search" className="border rounded p-1" placeholder="ユーザー名で検索"/>
             </div>
             {tabs}

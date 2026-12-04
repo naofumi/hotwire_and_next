@@ -24,7 +24,7 @@ export default function TabbedSegmentsIndexPage({users}: { users: User[] }) {
             <TabbedSegmentTechNav selected="ssr"/>
             <div className="mt-10">
               <div className="mb-2">
-                <label htmlFor="search" className="text-sm mr-2">Search</label>
+                <label htmlFor="search" className="text-sm mr-2">検索</label>
                 <input id="search" type="search" className="border rounded p-1" placeholder="ユーザー名で検索"/>
               </div>
               <div className="border-b border-gray-200">
@@ -32,12 +32,12 @@ export default function TabbedSegmentsIndexPage({users}: { users: User[] }) {
                   <Link href="/tabbed_segments_ssr" key={0} scroll={false}
                         className="border-orange-500 text-orange-600 whitespace-nowrap border-b-2 px-1 py-4 text-sm font-medium hover:cursor-pointer"
                   >
-                    Users
+                    ユーザー
                   </Link>
                   <Link href="/tabbed_segments_ssr/products" key={1} scroll={false}
                         className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 px-1 py-4 text-sm font-medium hover:cursor-pointer"
                   >
-                    Products
+                    商品
                   </Link>
                 </nav>
               </div>

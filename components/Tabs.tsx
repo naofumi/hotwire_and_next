@@ -15,13 +15,13 @@ export default function Tabs({selectedTab, setSelectedTab}: {
              className={selectedTab === 0 ? selectedClasses : nonSelectedClasses}
              onClick={() => setSelectedTab(0)}
         >
-          Users
+          ユーザー
         </div>
         <div key={1}
              className={selectedTab === 1 ? selectedClasses : nonSelectedClasses}
              onClick={() => setSelectedTab(1)}
         >
-          Products
+          商品
         </div>
       </nav>
     </div>

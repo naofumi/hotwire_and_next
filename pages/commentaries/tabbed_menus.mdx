@@ -147,7 +147,7 @@ Turbo Driveによるタブメニューは[ここでお試しいただけます](
 しかし欠点がないわけではありません。見かけ上はタブのところだけを置換していますが、実際にはページ全体を置換しているため、下記の問題があります。
 
 * 少し下にスクロールした後にタブをクリックすると、タブの中身が置換されるだけではなく、トップにスクロールしてしまうことがわかります
-* **Search** のテキスト入力フィールドに文字を入力し、その後にタブを切り替えると、テキスト入力フィールドの文字は消えてしまいます。これは画面全体を置換する時にこのフィールドも丸ごと置換されるためです
+* **検索** のテキスト入力フィールドに文字を入力し、その後にタブを切り替えると、テキスト入力フィールドの文字は消えてしまいます。これは画面全体を置換する時にこのフィールドも丸ごと置換されるためです
 * なお、今回は[Turbo Drive](https://turbo.hotwired.dev/handbook/drive)で画面全体が置換されると説明していますが、[Morphing](https://turbo.hotwired.dev/handbook/page_refreshes)を使うと、置換するのではなく差分だけを更新することも可能です。Morphingについては後ほどまとめて紹介したいと思いますが、[Reactに近い感じの更新](https://ja.react.dev/learn/preserving-and-resetting-state)を可能にするもので、かなり強力なものです
 
 <figure className="my-4">
@@ -181,15 +181,15 @@ Turbo Framesによるタブメニューは[ここでお試しいただけます]
 UI/UXについては一見するとTurbo Driveの場合とあまり差がありません。しかし細かく見ると以下の点が異なります。
 
 * 少し下にスクロールした後にタブをクリックしても、トップにスクロールしません。デフォルトではスクロール位置が維持されます。より細かく制御したい場合は、**autoscroll**属性で[調整できます](https://turbo.hotwired.dev/reference/frames#html-attributes)。
-* Searchのテキスト入力フィールドに文字を入力し、その後にタブを切り替えても、テキスト入力フィールドの文字はそのまま維持されます。フォーカスも維持されます。今回設定したTurbo
-Framesでは、Searchのテキスト入力フィールドはTurbo
-Framesの外にあります（下図）。タブが切り替わっても、SearchのDOM要素はそのままなのです。だから文字およびフォーカスが維持されています。
+* 検索のテキスト入力フィールドに文字を入力し、その後にタブを切り替えても、テキスト入力フィールドの文字はそのまま維持されます。フォーカスも維持されます。今回設定したTurbo
+Framesでは、検索のテキスト入力フィールドはTurbo
+Framesの外にあります（下図）。タブが切り替わっても、検索のDOM要素はそのままなのです。だから文字およびフォーカスが維持されています。
 
 このようにTurbo Framesの特徴は画面を枠で分割し、枠内を置換しつつ、枠外をそのままに維持するところです。これらの機能が必要な場合はTurbo Framesを選択し、そうでない場合は[Turbo Driveを選択する](#tabs-turbodrive)のが良いでしょう。
 
 ### Turbo Frames実装方法 ===using-turbo-frames===
 
-Turbo Framesによるタブメニューの作り方はごく簡単です。まずは[Turbo Driveのバージョン](/commentaries/tabbed_menus#tabs-turbodrive)から出発します。そして、どこをTurbo Framesで囲むかを決めます。今回はSearchのテキスト入力フィールドの下のところからテーブルの最後までを囲むことにします。
+Turbo Framesによるタブメニューの作り方はごく簡単です。まずは[Turbo Driveのバージョン](/commentaries/tabbed_menus#tabs-turbodrive)から出発します。そして、どこをTurbo Framesで囲むかを決めます。今回は検索のテキスト入力フィールドの下のところからテーブルの最後までを囲むことにします。
 
 <figure className="my-4">
   <figcaption className="font-bold">Turbo Framesによるタブメニュー</figcaption>
@@ -229,7 +229,7 @@ Turbo Framesを実現しているのは下記の部分です。
 * `<turbo-frame></turbo-frame>`で囲むことによって、Turbo
 Frame中に含まれる`a`タグや`form`タグは通常と違う性質を持つようになります。通常であれば[Turbo Drive](https://turbo.hotwired.dev/handbook/drive)のような **全画面** 遷移をします。しかし`<turbo-frame></turbo-frame>`に囲まれている場合は同じTurbo
 Frame内に限定された **部分画面** 遷移をするように変化します（デフォルト；都度変更可能）。`turbo-frame`に囲まれたところは独立性が高く、あたかもブラウザウィンドウの中に、もう１つ小さなブラウザウィンドウができたような感じに設計されています。
-* 今回はTurbo Frameの中にタブ(`a`タグ)を配置しましたので、`Users`, `Products`のタブはTurbo Frame内を部分置換するようになります。Turbo Frame内のみが変化するので、Searchのテキストフィールドもリセットされないわけです。
+* 今回はTurbo Frameの中にタブ(`a`タグ)を配置しましたので、`Users`, `Products`のタブはTurbo Frame内を部分置換するようになります。Turbo Frame内のみが変化するので、検索のテキストフィールドもリセットされないわけです。
 * タブをクリックすると、通常の`a`タグと同じようにHTTPリクエストは飛びます。そしてHTMLがサーバから返ってきます。通常ならここで画面全体を置換するのですが、Turbo Framesの場合は**新しいページ**の中にある`<turbo-frame></turbo-frame>`を探し出し、**元のページ**の中にある`<turbo-frame></turbo-frame>`の中身と置換します。この時、`id`属性をみて`turbo-frame`のペアを認識するので、`id`の値を揃えておく必要があります。
 * Turbo Framesは通常`a`タグなので、Turbo Driveの機能である[prefetch](/commentaries/page_transitions#page-transition-ux)も働きます。このためprefetchによるUXの大幅向上、ヌルサクな体感も、何もしなくても勝手についてきます。
 * `turbo-frame`タグに`data-turbo-action="replace"`のHTML属性をつけています。この属性をつけることにより、turbo frameのエンドポイントがブラウザURLになります。その結果、タブごとにブックマークを作ったり、リンクを共有したりできます。`data-turbo-action`タグをつけない場合は、タブを推してもブラウザURLは変更されません。
@@ -417,12 +417,12 @@ export default function TabbedSegmentsIndexPage({users}: { users: User[] }) {
       <Link href="/tabbed_segments_ssr" key={0} scroll={false}
             className="border-orange-500 text-orange-600 whitespace-nowrap border-b-2 px-1 py-4 text-sm font-medium hover:cursor-pointer"
       >
-        Users
+        ユーザー
       </Link>
       <Link href="/tabbed_segments_ssr/products" key={1} scroll={false}
             className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 px-1 py-4 text-sm font-medium hover:cursor-pointer"
       >
-        Products
+        商品
       </Link>
     </nav>
     ...
@@ -445,12 +445,12 @@ export default function TabbedSegmentsIndexPage({products}: {products: Product[]
       <Link href="/tabbed_segments_ssr" key={0} scroll={false}
             className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 px-1 py-4 text-sm font-medium hover:cursor-pointer"
       >
-        Users
+        ユーザー
       </Link>
       <Link href="/tabbed_segments_ssr/products" key={1} scroll={false}
             className="border-orange-500 text-orange-600 whitespace-nowrap border-b-2 px-1 py-4 text-sm font-medium hover:cursor-pointer"
       >
-        Products
+        商品
       </Link>
     </nav>
   ...
@@ -520,7 +520,7 @@ export default function TabbedSegmentsLayout(
           <TabbedSegmentTechNav selected="parallel"/>
           <div className="mt-10">
             <div className="mb-2">
-              <label htmlFor="search" className="text-sm mr-2">Search</label>
+              <label htmlFor="search" className="text-sm mr-2">検索</label>
               <input id="search" type="search" className="border rounded p-1" placeholder="ユーザー名で検索"/>
             </div>
             {tabs}
