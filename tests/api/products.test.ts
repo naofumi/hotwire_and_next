@@ -18,7 +18,7 @@ describe('api/products', () => {
     const data = res._getJSONData() as Product[]
     expect(data.length).toBe(15)
     const names = data.map((p: Product) => p.name)
-    expect(names).toContain("Chili Potatoes")
-    expect(names).toContain("Fruity Jelly")
+    expect(names).toContain("ピリ辛ポテト")
+    expect(names).toContain("フルーツゼリー")
   })
 })

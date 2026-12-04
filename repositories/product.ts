@@ -8,23 +8,24 @@ export type Product = {
   availability: string
 };
 
-const products = [
-  {id: 1, name: "Chili Potatoes", catalogNumber: "15413234", price: 200, availability: "On Sale"},
-  {id: 2, name: "Rock hard Senbei", catalogNumber: "5624523", price: 400, availability: "Discontinued"},
-  {id: 3, name: "Fruity Jelly", catalogNumber: "125476435", price: 300, availability: "On Sale"},
-  {id: 4, name: "Chocolate Bucket", catalogNumber: "5234526234", price: 1000, availability: "On Sale"},
-  {id: 5, name: "Happy Biscuit", catalogNumber: "1325345", price: 600, availability: "On Sale"},
-  {id: 6, name: "Chili Potatoes", catalogNumber: "15413234", price: 200, availability: "On Sale"},
-  {id: 7, name: "Rock hard Senbei", catalogNumber: "5624523", price: 400, availability: "Discontinued"},
-  {id: 8, name: "Fruity Jelly", catalogNumber: "125476435", price: 300, availability: "On Sale"},
-  {id: 9, name: "Chocolate Bucket", catalogNumber: "5234526234", price: 1000, availability: "On Sale"},
-  {id: 10, name: "Happy Biscuit", catalogNumber: "1325345", price: 600, availability: "On Sale"},
-  {id: 11, name: "Chili Potatoes", catalogNumber: "15413234", price: 200, availability: "On Sale"},
-  {id: 12, name: "Rock hard Senbei", catalogNumber: "5624523", price: 400, availability: "Discontinued"},
-  {id: 13, name: "Fruity Jelly", catalogNumber: "125476435", price: 300, availability: "On Sale"},
-  {id: 14, name: "Chocolate Bucket", catalogNumber: "5234526234", price: 1000, availability: "On Sale"},
-  {id: 15, name: "Happy Biscuit", catalogNumber: "1325345", price: 600, availability: "On Sale"},
+const catalog: Omit<Product, "id">[] = [
+  {name: "ピリ辛ポテト", catalogNumber: "SNK-1001", price: 200, availability: "セール中"},
+  {name: "岩塩せんべい", catalogNumber: "SNK-1002", price: 400, availability: "終売"},
+  {name: "フルーツゼリー", catalogNumber: "SNK-1003", price: 300, availability: "セール中"},
+  {name: "チョコバケツ", catalogNumber: "SNK-1004", price: 1000, availability: "セール中"},
+  {name: "しあわせビスケット", catalogNumber: "SNK-1005", price: 600, availability: "セール中"},
 ]
+
+const products: Product[] = Array.from({length: 15}, (_, index) => {
+  const item = catalog[index % catalog.length]
+  return {
+    id: index + 1,
+    name: item.name,
+    catalogNumber: `${item.catalogNumber}-${String(index + 1).padStart(2, "0")}`,
+    price: item.price,
+    availability: item.availability,
+  }
+})
 
 export async function allProducts(): Promise<Product[]> {
   await databaseSleep()

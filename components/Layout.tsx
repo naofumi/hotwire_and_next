@@ -66,7 +66,7 @@ export default function Layout({
           : <div className="text-center grow flex flex-col">
             <Link href="/" className="font-display text-xl p-1 font-bold text-gray-400 hover:text-orange-600">Hotwire for Frontend
               Developers</Link>
-            <Link href="/delay_setter" className="mx-auto block btn-outline-primary text-xs !p-1">Set delay</Link>
+            <Link href="/delay_setter" className="mx-auto block btn-outline-primary text-xs !p-1">遅延を設定</Link>
           </div>}
 
         {hideTechLabel
