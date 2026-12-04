@@ -29,17 +29,18 @@ export default function UsersSsgIndex({users}: { users: User[] }) {
                   <tr className="divide-x divide-gray-200">
                     <th scope="col"
                         className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pl-0">
-                      Name
+                      名前</th>
+                    <th scope="col"
+                        className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">
+                        役職
                     </th>
                     <th scope="col"
-                        className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Title
-                    </th>
-                    <th scope="col"
-                        className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Email
+                        className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">
+                        メール
                     </th>
                     <th scope="col"
                         className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
-                      Role
+                        権限
                     </th>
                   </tr>
                   </thead>

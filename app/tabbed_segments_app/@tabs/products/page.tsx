@@ -23,7 +23,7 @@ export default async function TabbedSegmentsProductsPage() {
         <div className="sm:flex sm:items-center">
           <div className="sm:flex-auto">
             <div>{time}</div>
-            <h1 className="text-base font-semibold leading-6 text-gray-900">Products</h1>
+            <h1 className="text-base font-semibold leading-6 text-gray-900">商品</h1>
           </div>
         </div>
         <div className="mt-8 flow-root">
@@ -34,13 +34,13 @@ export default async function TabbedSegmentsProductsPage() {
                 <tr className="divide-x divide-gray-200">
                   <th scope="col"
                       className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pl-0">
-                    Name
-                  </th>
+                    商品名</th>
                   <th scope="col"
                       className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Catalog Number
                   </th>
                   <th scope="col"
-                      className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Price
+                      className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">
+                        価格
                   </th>
                   <th scope="col"
                       className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
