@@ -9,7 +9,7 @@ export default function UsersList({users}: {users: User[]}) {
     <div className="my-10 px-4 sm:px-6 lg:px-8">
       <div className="sm:flex sm:items-center">
         <div className="sm:flex-auto">
-          <h1 className="text-base font-semibold leading-6 text-gray-900">Users</h1>
+          <h1 className="text-base font-semibold leading-6 text-gray-900">ユーザー</h1>
         </div>
       </div>
       <div className="mt-8 flow-root">
@@ -20,17 +20,18 @@ export default function UsersList({users}: {users: User[]}) {
               <tr className="divide-x divide-gray-200">
                 <th scope="col"
                     className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pl-0">
-                  Name
+                  名前</th>
+                <th scope="col"
+                    className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">
+                        役職
                 </th>
                 <th scope="col"
-                    className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Title
-                </th>
-                <th scope="col"
-                    className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Email
+                    className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">
+                        メール
                 </th>
                 <th scope="col"
                     className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
-                  Role
+                        権限
                 </th>
               </tr>
               </thead>

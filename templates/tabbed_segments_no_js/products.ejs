@@ -13,7 +13,7 @@
           <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
               <%= new Date().toLocaleTimeString() %>
-              <h1 class="text-base font-semibold leading-6 text-gray-900">Products</h1>
+              <h1 class="text-base font-semibold leading-6 text-gray-900">商品</h1>
             </div>
           </div>
           <div class="mt-8 flow-root">
@@ -23,20 +23,18 @@
                   <thead>
                   <tr class="divide-x divide-gray-200">
                     <th scope="col" class="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pl-0">
-                      Name
-                    </th>
-                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Catalog #</th>
-                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Price</th>
+                      商品名</th>
+                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">品番</th>
+                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">価格</th>
                     <th scope="col" class="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
-                      Availibility
+                      在庫
                     </th>
                   </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-200 bg-white">
                   <%  products.forEach((product) => { %>
                   <tr class="divide-x divide-gray-200">
-                    <td class="whitespace-nowrap py-4 pl-4 pr-4 text-sm font-medium text-gray-900 sm:pl-0">Chili
-                      <%= product.name %>
+                    <td class="whitespace-nowrap py-4 pl-4 pr-4 text-sm font-medium text-gray-900 sm:pl-0"><%= product.name %>
                     </td>
                     <td class="whitespace-nowrap p-4 text-sm text-gray-500">
                       <%= product.catalogNumber %>

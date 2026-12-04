@@ -49,7 +49,7 @@ export default function CartPage({products}: { products: Product[] }) {
             <h1 className="demo-h1">複数箇所更新 (ショッピングカート)</h1>
             <CartTechNav selected="react"/>
             <div className="flex justify-between">
-              <h2 className="demo-h2">Products</h2>
+              <h2 className="demo-h2">商品</h2>
               <div className="flex">
                 <button type="button"
                         onClick={clearCart}

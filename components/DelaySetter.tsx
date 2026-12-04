@@ -32,7 +32,7 @@ export default function DelaySetter() {
       {showDelay
         ? <div className="">
           <label htmlFor="delay"
-                 className="text-center block text-sm font-medium leading-6 text-gray-900">Delay</label>
+                 className="text-center block text-sm font-medium leading-6 text-gray-900">通信遅延</label>
           <select id="delay"
                   onInput={(event) => setDelayCookieAndReload(event)}
                   className="block mx-auto w-auto rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-orange-600 sm:max-w-xs sm:text-sm sm:leading-6"
@@ -47,7 +47,7 @@ export default function DelaySetter() {
               onClick={() => setShowDelay(false)}
               className="btn-outline-primary text-xs !p-1"
             >
-              Close
+              閉じる
             </button>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function DelaySetter() {
             onClick={() => setShowDelay(true)}
             className="mx-auto block btn-outline-primary text-xs !p-1"
           >
-            Current delay {currentDelay}ms
+            現在の遅延 {currentDelay}ms
           </button>
         </div>
       }
