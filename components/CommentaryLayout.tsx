@@ -14,7 +14,7 @@ export default function CommentaryLayout(
       <div className="hidden ml-2 max-h-full lg:w-72 lg:fixed lg:block">
         <ChapterList htmlString={htmlString}/>
       </div>
-      <div className="bg-white px-6 py-16 lg:px-8 lg:pl-80">
+      <div className="surface-read motion-fade-in px-6 py-16 lg:px-8 lg:pl-80">
         <div className="mx-auto max-w-2xl text-base leading-7 text-gray-700">
           <p className="text-base font-semibold leading-7 text-orange-600">
             {section}

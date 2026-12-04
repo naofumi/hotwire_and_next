@@ -24,7 +24,7 @@ export default function ChapterCard({
                                       note,
                                     }: ChapterCardProps) {
   return (
-    <article className="flex flex-col text-left border-t border-gray-200 pt-8 pb-2">
+    <article className="chapter-card flex flex-col text-left border-t border-gray-200 pt-8 pb-2 hover:border-orange-300">
       <H2WithHash id={id}>
         {title}
       </H2WithHash>

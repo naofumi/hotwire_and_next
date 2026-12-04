@@ -1,6 +1,43 @@
 @config "../tailwind.config.mts";
 @import "tailwindcss";
 
+:root {
+    --color-accent: #ea580c;
+    --color-accent-soft: #ffedd5;
+    --color-ink: #111827;
+    --color-muted: #4b5563;
+    --color-page: #f4f6f8;
+    --color-page-warm: #fff7ed;
+    --color-surface: #ffffff;
+    --font-family-display: "Outfit", sans-serif;
+    --font-family-body: "Noto Sans JP", sans-serif;
+}
+
+@theme {
+    --font-display: var(--font-family-display), var(--font-family-body), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    --font-sans: var(--font-family-body), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", sans-serif;
+    --color-accent: #ea580c;
+}
+
+html {
+    color: var(--color-ink);
+}
+
+body {
+    min-height: 100%;
+    background-color: var(--color-page);
+    background-image:
+        radial-gradient(ellipse 90% 55% at 50% -15%, rgb(255 237 213 / 0.55), transparent 70%),
+        linear-gradient(180deg, #f7f8fa 0%, var(--color-page) 45%, #eef1f4 100%);
+    background-attachment: fixed;
+}
+
+/* White reading surfaces for MDX / long-form commentary */
+.surface-read,
+.mdx {
+    background-color: var(--color-surface);
+}
+
 @layer components {
     /* Clear sticky chapter h1 (~4.5rem with padding) so section titles do not crowd under it */
     .mdx h2 {
@@ -104,4 +141,48 @@
         height: 100%;
     }
 
+    /* Quiet motion: hero / content entrance */
+    .motion-fade-in {
+        @media (prefers-reduced-motion: no-preference) {
+            animation: site-fade-in 0.55s ease-out both;
+        }
+    }
+
+    /* Quiet motion: chapter card hover (transform only when motion is OK) */
+    .chapter-card {
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition:
+                border-color 0.2s ease,
+                background-color 0.2s ease,
+                transform 0.2s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+            }
+        }
+    }
+
+    /* Quiet motion: TOC details chevron */
+    .toc-chevron {
+        @media (prefers-reduced-motion: no-preference) {
+            transition: transform 0.15s ease;
+        }
+
+        .group[open] & {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+@keyframes site-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.4rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

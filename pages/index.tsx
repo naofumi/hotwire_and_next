@@ -34,9 +34,9 @@ export default function IndexPage() {
         />
       </Head>
 
-      <section className="relative overflow-hidden bg-gradient-to-b from-orange-50/80 via-white to-white">
-        <div className="mx-auto max-w-3xl px-6 pb-16 pt-20 text-center sm:px-8 sm:pb-20 sm:pt-28">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+      <section className="relative overflow-hidden bg-gradient-to-b from-orange-50/80 via-white/90 to-white">
+        <div className="motion-fade-in mx-auto max-w-3xl px-6 pb-16 pt-20 text-center sm:px-8 sm:pb-20 sm:pt-28">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             Hotwire for Frontend Developers
           </h1>
           <p className="mt-5 text-xl font-medium text-gray-800 sm:text-2xl">
@@ -53,7 +53,7 @@ export default function IndexPage() {
         </div>
       </section>
 
-      <div className="bg-white px-6 pb-24 sm:px-8 lg:px-8">
+      <div className="surface-read px-6 pb-24 sm:px-8 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <article className="mx-auto max-w-2xl">
             <H2WithHash id="hotwire-vs-nextjs">
