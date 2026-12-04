@@ -44,7 +44,7 @@ export default async function TabbedSegmentsProductsPage() {
                   </th>
                   <th scope="col"
                       className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
-                    Availability
+                    在庫
                   </th>
                 </tr>
                 </thead>

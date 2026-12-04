@@ -59,14 +59,14 @@ export default function TabbedSegmentsIndexPage({products}: {products: Product[]
                             Name
                           </th>
                           <th scope="col"
-                              className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Catalog #
+                              className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">品番
                           </th>
                           <th scope="col"
                               className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Price
                           </th>
                           <th scope="col"
                               className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
-                            Availibility
+                            在庫
                           </th>
                         </tr>
                         </thead>

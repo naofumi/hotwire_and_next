@@ -17,9 +17,9 @@ export default function ProductList({products, cart, addToCart}: {products: Prod
               <th scope="col" className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Catalog
                 Number
               </th>
-              <th scope="col" className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Price</th>
+              <th scope="col" className="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">価格</th>
               <th scope="col" className="py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
-                Availability
+                在庫
               </th>
               <th scope="col"
                   className="w-36 py-3.5 pl-4 pr-4 text-left text-sm font-semibold text-gray-900 sm:pr-0">
