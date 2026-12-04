@@ -9,7 +9,7 @@ describe('api/users/search', () => {
   test('returns names matching query', async () => {
     const {req, res} = createMocks<NextApiRequest, NextApiResponse>({
       method: 'GET',
-      query: {query: 'Fuga'}
+      query: {query: '田中'}
     })
 
     await handler(req, res)
@@ -17,10 +17,10 @@ describe('api/users/search', () => {
     expect(res.statusCode).toBe(200)
     expect(res._getHeaders()["content-type"]).toEqual("application/json")
     const data = res._getJSONData() as User[]
-    expect(data.length).toBe(4)
+    expect(data.length).toBe(2)
     const names =  data.map((u: User) => u.name)
-    expect(names).toContain("Fugata Fugao")
-    expect(names).not.toContain("Hogeta Hogeo")
+    expect(names).toContain("田中 美咲")
+    expect(names).not.toContain("山田 太郎")
   })
 
   test('returns all if query is blank', async () => {

@@ -1,17 +1,22 @@
-<div class="mt-8 flex flex-wrap gap-2 justify-center" data-turbo="false">
-  <a href="/api/hotwire/popup"
-     class="<%= selected === "js" ? " btn-primary" : " btn-outline-primary" %>"
-  >
-  Turbo Frames & Inline JS
-  </a>
-  <a href="/api/hotwire/popup_stimulus"
-     class="<%= selected === "stimulus" ? " btn-primary" : " btn-outline-primary" %>"
-  >
-  Turbo Frames & Stimulus
-  </a>
-  <a href="/popup"
-     class="<%= selected === "useeffect" ? " btn-primary" : " btn-outline-primary" %>"
-  >
-  Next.js useEffect
-  </a>
+<div>
+  <p class="mb-3 text-center text-sm">
+    <a href="/commentaries/popups" class="text-orange-600 hover:underline">← 解説に戻る</a>
+  </p>
+  <div class="mt-2 flex flex-wrap gap-2 justify-center" data-turbo="false">
+    <a href="/api/hotwire/popup"
+       class="<%= selected === "js" ? " btn-primary" : " btn-outline-primary" %>"
+    >
+    Turbo Frames & Inline JS
+    </a>
+    <a href="/api/hotwire/popup_stimulus"
+       class="<%= selected === "stimulus" ? " btn-primary" : " btn-outline-primary" %>"
+    >
+    Turbo Frames & Stimulus
+    </a>
+    <a href="/popup"
+       class="<%= selected === "useeffect" ? " btn-primary" : " btn-outline-primary" %>"
+    >
+    Next.js useEffect
+    </a>
+  </div>
 </div>

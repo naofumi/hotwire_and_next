@@ -17,7 +17,7 @@ describe('api/user', () => {
     expect(res.statusCode).toBe(200)
     expect(res._getHeaders()["content-type"]).toEqual("application/json")
     const data = res._getJSONData() as User
-    expect(data.name).toEqual("Hogeta Hogeo")
+    expect(data.name).toEqual("山田 太郎")
   })
 
   test('throws when no ID is set', async () => {
