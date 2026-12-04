@@ -174,10 +174,8 @@ export default function IndexPage() {
                 title="階層プルダウンメニュー"
                 techLabel="Turbo Frames"
                 summary="住所入力のように、動的に絞り込まれる階層メニューを組み立てます。"
-                actionHref="/api/hotwire/address_selector"
-                actionLabel="デモを試す"
-                actionExternal
-                note="解説は準備中（デモは利用可）"
+                actionHref="/commentaries/address_selector"
+                actionLabel="解説を読む"
               />
               <ChapterCard
                 id="turbo-streams"

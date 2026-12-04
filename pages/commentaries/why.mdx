@@ -1,21 +1,24 @@
 import CommentaryLayout from "../../components/CommentaryLayout";
 import MDXRenderer from "../../components/MDXRenderer";
-import Image from "next/image"
 
 ## 人間の頭脳の讃歌 ===eulogy-for-the-human-brain===
 
-## UI/UXは垂直統合が必要 ===eulogy-for-the-human-brain===
+優れたUI/UXは、見た目のデザインだけでは決まりません。画面の流れ、入力の単位、サーバとの往復、データモデルまでが一本につながっていて初めて、使う人にとって自然な操作になります。
 
-* UI/UXデザイナーが設計をして、下に流すモデルでは無理
-* UI/UXデザイナーは上から下まで知っていないといけない
+## UI/UXは垂直統合が必要 ===vertical-integration===
 
-## UI/UXからデータモデルまでは一人の頭に入らないといけない
+UI/UXデザイナーが上で設計し、下へ流すだけのモデルでは、細部の体感まで届きにくいことがあります。遅延、フォーカス、部分更新、エラー表示といった実装寄りの判断が、体験そのものだからです。
 
-## 技術のところは技術だけで圧縮できる
+だからこそ、UI/UXに関わる人は上から下まで一通り知っている必要があります。逆に言えば、フロントだけ・サーバだけに閉じた知識では、体験の穴を埋めきれません。
 
-ソフトウェア開発は人間と接する部分を増やさないといけない
+## 一人の頭に収まる範囲で作る ===one-head===
 
-export default function ({children}) {
+理想は、画面からデータモデルまでの因果が、少なくとも一人の頭に入っていることです。すべてを一人で書く必要はありませんが、「なぜこのリクエストが飛ぶのか」「なぜこの枠だけ更新するのか」を同じ視点で説明できることが重要です。
+
+技術の細部は圧縮できます。ライブラリやパターンで複雑さを減らせます。一方で、人間と接する部分——何が分かりやすいか、どこで迷うか——は、圧縮しすぎると体験が薄くなります。このサイトは、その接点をHotwireとNext.jsの両方から眺めるために作っています。
+
+
+export default function Why({children}) {
   return <CommentaryLayout
     title="Why Did I Create This Site?"
     subtitle="どうしてこのサイトをつくったか？"
