@@ -1,9 +1,12 @@
 name: Dependabot auto-merge
 
-# This repo is public and has no branch protection or ruleset required
-# checks. Allow auto-merge is on, but native auto-merge would merge as
-# soon as it is enabled. Wait until CI succeeds, then squash-merge.
-# Pull requests that are not from Dependabot are never merged.
+# This repo is public and has no ruleset/up-to-date requirement on main.
+# Allow auto-merge is on, but native auto-merge would merge as soon as it
+# is enabled. Wait until CI succeeds, then squash-merge. Behind is allowed
+# (no up-to-date rule); when `gh pr merge` still refuses a behind PR, fall
+# back to the merge API. Pull requests that are not from Dependabot are
+# never merged. push/workflow_dispatch re-scan open Dependabot PRs after
+# main moves. CI has no workflow_dispatch, so do not try to dispatch it.
 
 on:
   workflow_run:
@@ -19,8 +22,6 @@ permissions:
   # statusCheckRollup is denied without these, so the job cannot see CI.
   checks: read
   statuses: read
-  # A GITHUB_TOKEN merge does not start push workflows. Dispatch CI after one.
-  actions: write
 
 concurrency:
   group: dependabot-auto-merge
@@ -64,7 +65,6 @@ jobs:
           fi
 
           failed=0
-          merged_any=0
           for number in $numbers; do
             if ! decision=$(gh pr view "$number" --repo "$REPO" \
               --json mergeable,state,statusCheckRollup,author,isDraft,headRefOid \
@@ -95,12 +95,24 @@ jobs:
                 echo "#$number CI is green; squash-merging $sha"
                 if output=$(gh pr merge "$number" --repo "$REPO" --squash --match-head-commit "$sha" 2>&1); then
                   printf '%s\n' "$output"
-                  merged_any=1
                 else
                   printf '%s\n' "$output" >&2
                   state=$(gh pr view "$number" --repo "$REPO" --json state --jq .state || echo "UNKNOWN")
                   if [ "$state" = "MERGED" ]; then
                     echo "#$number is already merged"
+                  elif printf '%s\n' "$output" | grep -Eqi 'not up to date with the base branch'; then
+                    # gh refuses behind PRs even when the repo does not require
+                    # an up-to-date head. The merge API still allows it.
+                    echo "#$number is behind main; merging via API"
+                    if api_out=$(gh api --method PUT "repos/$REPO/pulls/$number/merge" \
+                      -f merge_method=squash \
+                      -f sha="$sha" 2>&1); then
+                      printf '%s\n' "$api_out"
+                    else
+                      printf '%s\n' "$api_out" >&2
+                      echo "#$number failed to merge" >&2
+                      failed=1
+                    fi
                   else
                     echo "#$number failed to merge" >&2
                     failed=1
@@ -112,13 +124,5 @@ jobs:
                 ;;
             esac
           done
-
-          if [ "$merged_any" -eq 1 ]; then
-            echo "Dispatching CI on main"
-            if ! gh api --method POST "repos/$REPO/actions/workflows/ci.yml/dispatches" -f ref=main; then
-              echo "Could not dispatch CI on main" >&2
-              failed=1
-            fi
-          fi
 
           exit "$failed"
