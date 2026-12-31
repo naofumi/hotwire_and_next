@@ -1,0 +1,169 @@
+name: Deploy
+
+# Weekly deploy after Dependabot's Monday 00:00 UTC (09:00 JST) hygiene window.
+# Monday 10:00 Asia/Tokyo == 01:00 UTC.
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if production already matches main HEAD
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  decide:
+    name: decide
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: ruby/setup-ruby@v1.353.0
+        with:
+          ruby-version: "3.3"
+          bundler: none
+
+      - name: Install Kamal
+        run: gem install kamal --no-document -v 2.13.0
+
+      - name: Configure SSH
+        env:
+          KAMAL_SSH_PRIVATE_KEY: ${{ secrets.KAMAL_SSH_PRIVATE_KEY }}
+          KAMAL_KNOWN_HOSTS: ${{ secrets.KAMAL_KNOWN_HOSTS || vars.KAMAL_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KAMAL_SSH_PRIVATE_KEY}" ]; then
+            echo "Missing secret KAMAL_SSH_PRIVATE_KEY" >&2
+            exit 1
+          fi
+          if [ -z "${KAMAL_KNOWN_HOSTS}" ]; then
+            echo "Missing KAMAL_KNOWN_HOSTS (set as a production environment secret or variable)" >&2
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KAMAL_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          eval "$(ssh-agent -s)"
+          printf '%s\n' "$KAMAL_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+
+      - name: Decide whether to deploy
+        id: decide
+        env:
+          FORCE: ${{ inputs.force || false }}
+          # Needed so config/deploy.yml can resolve registry/password while loading.
+          KAMAL_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          head_sha="$(git rev-parse HEAD)"
+          echo "main HEAD: $head_sha"
+
+          if [ "$FORCE" = "true" ]; then
+            echo "Force requested; will deploy."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Source of truth is the running container (kamal app version), not a
+          # GitHub Deployment record. That stays correct after laptop deploys and
+          # does not require a separate bookkeeping step that can drift.
+          # Output may be "host: sha" or just the sha depending on quiet mode.
+          if ! raw="$(kamal app version -q 2>/dev/null)"; then
+            echo "Could not read production version; will deploy."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          deployed="$(printf '%s\n' "$raw" | awk '{print $NF}' | tr -d '[:space:]')"
+
+          echo "production version: ${deployed:-<empty>}"
+          if [ -n "$deployed" ] && [ "$deployed" = "$head_sha" ]; then
+            echo "Production already matches main HEAD; skipping deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Production differs from main HEAD; will deploy."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  ci:
+    name: ci
+    needs: decide
+    if: needs.decide.outputs.deploy == 'true'
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: deploy
+    needs: [decide, ci]
+    if: needs.decide.outputs.deploy == 'true' && needs.ci.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: ruby/setup-ruby@v1.353.0
+        with:
+          ruby-version: "3.3"
+          bundler: none
+
+      - name: Install Kamal
+        run: gem install kamal --no-document -v 2.13.0
+
+      - name: Configure SSH
+        env:
+          KAMAL_SSH_PRIVATE_KEY: ${{ secrets.KAMAL_SSH_PRIVATE_KEY }}
+          KAMAL_KNOWN_HOSTS: ${{ secrets.KAMAL_KNOWN_HOSTS || vars.KAMAL_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KAMAL_SSH_PRIVATE_KEY}" ]; then
+            echo "Missing secret KAMAL_SSH_PRIVATE_KEY" >&2
+            exit 1
+          fi
+          if [ -z "${KAMAL_KNOWN_HOSTS}" ]; then
+            echo "Missing KAMAL_KNOWN_HOSTS (set as a production environment secret or variable)" >&2
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KAMAL_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          eval "$(ssh-agent -s)"
+          printf '%s\n' "$KAMAL_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+
+      - name: Deploy with Kamal
+        env:
+          KAMAL_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: kamal deploy
+
+      - name: Smoke check production
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          if ! curl --silent --show-error --fail --retry 10 --retry-delay 2 \
+            "https://hotwire-n-next.castle104.com/" --output "$response_file"; then
+            echo "Production smoke check failed: HTTP error" >&2
+            exit 1
+          fi
+          if ! grep --fixed-strings --quiet "Hotwire for Frontend Developers" "$response_file"; then
+            echo "Production smoke check failed: expected landing page heading missing" >&2
+            exit 1
+          fi
+          echo "Production smoke check passed."
