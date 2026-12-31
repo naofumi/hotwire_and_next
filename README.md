@@ -32,8 +32,21 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 1. [プロジェクト構成](docs-draft/project-setup.md)
 
-## Deploy on Vercel
+## Deploy (Kamal + GHCR)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Production deploys run via GitHub Actions (`.github/workflows/deploy.yml`) with Kamal **2.13.0**, pushing `ghcr.io/naofumi/hotwire-and-next`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+### Local `kamal deploy` from a laptop
+
+1. Install the same Kamal version: `gem install kamal -v 2.13.0`
+2. Create a GitHub personal access token with `read:packages` and `write:packages`.
+3. Put the token in `.kamal/registry_password.key` (gitignored), **or** export it:
+
+```bash
+export KAMAL_REGISTRY_PASSWORD=ghp_...   # PAT with read/write:packages
+kamal deploy
+```
+
+`.kamal/secrets` prefers `KAMAL_REGISTRY_PASSWORD` from the environment and falls back to `.kamal/registry_password.key`.
+
+The VPS pulls via Kamal's registry login during deploy. Because this repository is public, making the GHCR package **public** is the simplest way to allow pulls without a long-lived pull token on the server; a private package still works as long as deploy credentials can read it.
